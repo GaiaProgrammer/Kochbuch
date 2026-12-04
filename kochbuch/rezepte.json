@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "kategorien": [
+    "Hauptgerichte",
+    "Suppen & Eintöpfe",
+    "Aufläufe",
+    "Salate",
+    "Frühstück",
+    "Desserts",
+    "Backen"
+  ],
+  "rezepte": [
+    {
+      "id": "spaghetti-bolognese",
+      "titel": "Spaghetti Bolognese",
+      "kategorie": "Hauptgerichte",
+      "tags": ["Pasta", "Fleisch", "Familienliebling"],
+      "portionen": 4,
+      "zeit": 45,
+      "zutaten": [
+        { "menge": 500, "einheit": "g", "name": "Spaghetti", "bereich": "Trockenware" },
+        { "menge": 400, "einheit": "g", "name": "Rinderhackfleisch", "bereich": "Fleisch & Fisch" },
+        { "menge": 1, "einheit": "Stk", "name": "Zwiebel", "bereich": "Obst & Gemüse" },
+        { "menge": 2, "einheit": "Stk", "name": "Knoblauchzehe", "bereich": "Obst & Gemüse" },
+        { "menge": 1, "einheit": "Stk", "name": "Karotte", "bereich": "Obst & Gemüse" },
+        { "menge": 800, "einheit": "g", "name": "Tomaten, passiert", "bereich": "Konserven" },
+        { "menge": 2, "einheit": "EL", "name": "Tomatenmark", "bereich": "Konserven" },
+        { "menge": 2, "einheit": "EL", "name": "Olivenöl", "bereich": "Vorrat" },
+        { "menge": null, "einheit": "", "name": "Salz, Pfeffer, Oregano", "bereich": "Gewürze" }
+      ],
+      "zubereitung": [
+        "Zwiebel, Knoblauch und Karotte fein würfeln.",
+        "Olivenöl erhitzen, Hackfleisch krümelig anbraten und das Gemüse kurz mitbraten.",
+        "Tomatenmark einrühren, mit den passierten Tomaten ablöschen und 25 Minuten leise köcheln lassen.",
+        "Mit Salz, Pfeffer und Oregano abschmecken. Spaghetti nach Packungsanweisung kochen und mit der Soße servieren."
+      ],
+      "notizen": "Schmeckt am nächsten Tag noch besser – gerne doppelte Menge kochen.",
+      "quelle": ""
+    },
+    {
+      "id": "linsensuppe",
+      "titel": "Linsensuppe",
+      "kategorie": "Suppen & Eintöpfe",
+      "tags": ["vegetarisch", "günstig", "Meal Prep"],
+      "portionen": 4,
+      "zeit": 40,
+      "zutaten": [
+        { "menge": 250, "einheit": "g", "name": "Tellerlinsen", "bereich": "Trockenware" },
+        { "menge": 2, "einheit": "Stk", "name": "Karotte", "bereich": "Obst & Gemüse" },
+        { "menge": 3, "einheit": "Stk", "name": "Kartoffel", "bereich": "Obst & Gemüse" },
+        { "menge": 1, "einheit": "Stk", "name": "Zwiebel", "bereich": "Obst & Gemüse" },
+        { "menge": 1.2, "einheit": "l", "name": "Gemüsebrühe", "bereich": "Vorrat" },
+        { "menge": 2, "einheit": "EL", "name": "Essig", "bereich": "Vorrat" },
+        { "menge": null, "einheit": "", "name": "Salz, Pfeffer, Majoran", "bereich": "Gewürze" }
+      ],
+      "zubereitung": [
+        "Zwiebel würfeln, Karotten und Kartoffeln schälen und klein schneiden.",
+        "Zwiebel in etwas Öl andünsten, Gemüse und Linsen dazugeben.",
+        "Mit Brühe aufgießen und 30 Minuten köcheln lassen, bis die Linsen weich sind.",
+        "Mit Essig, Salz, Pfeffer und Majoran abschmecken."
+      ],
+      "notizen": "",
+      "quelle": ""
+    },
+    {
+      "id": "gemuese-lasagne",
+      "titel": "Gemüse-Lasagne",
+      "kategorie": "Aufläufe",
+      "tags": ["vegetarisch", "Pasta", "Wochenende"],
+      "portionen": 4,
+      "zeit": 75,
+      "zutaten": [
+        { "menge": 250, "einheit": "g", "name": "Lasagneplatten", "bereich": "Trockenware" },
+        { "menge": 1, "einheit": "Stk", "name": "Zucchini", "bereich": "Obst & Gemüse" },
+        { "menge": 1, "einheit": "Stk", "name": "Paprika", "bereich": "Obst & Gemüse" },
+        { "menge": 1, "einheit": "Stk", "name": "Zwiebel", "bereich": "Obst & Gemüse" },
+        { "menge": 800, "einheit": "g", "name": "Tomaten, passiert", "bereich": "Konserven" },
+        { "menge": 500, "einheit": "ml", "name": "Milch", "bereich": "Kühlregal" },
+        { "menge": 40, "einheit": "g", "name": "Butter", "bereich": "Kühlregal" },
+        { "menge": 40, "einheit": "g", "name": "Mehl", "bereich": "Trockenware" },
+        { "menge": 150, "einheit": "g", "name": "Käse, gerieben", "bereich": "Kühlregal" }
+      ],
+      "zubereitung": [
+        "Gemüse würfeln, in Öl anbraten und mit den passierten Tomaten 10 Minuten köcheln.",
+        "Für die Béchamel Butter schmelzen, Mehl einrühren, nach und nach Milch zugeben und aufkochen.",
+        "Abwechselnd Gemüsesoße, Lasagneplatten und Béchamel in eine Form schichten.",
+        "Mit Käse bestreuen und bei 180 °C Umluft ca. 40 Minuten backen."
+      ],
+      "notizen": "",
+      "quelle": ""
+    },
+    {
+      "id": "overnight-oats",
+      "titel": "Overnight Oats",
+      "kategorie": "Frühstück",
+      "tags": ["vegetarisch", "schnell", "Meal Prep"],
+      "portionen": 2,
+      "zeit": 5,
+      "zutaten": [
+        { "menge": 100, "einheit": "g", "name": "Haferflocken", "bereich": "Trockenware" },
+        { "menge": 250, "einheit": "ml", "name": "Milch", "bereich": "Kühlregal" },
+        { "menge": 150, "einheit": "g", "name": "Naturjoghurt", "bereich": "Kühlregal" },
+        { "menge": 150, "einheit": "g", "name": "Beeren", "bereich": "Obst & Gemüse" },
+        { "menge": 1, "einheit": "EL", "name": "Honig", "bereich": "Vorrat" }
+      ],
+      "zubereitung": [
+        "Haferflocken, Milch und Joghurt in zwei Gläsern verrühren.",
+        "Über Nacht im Kühlschrank quellen lassen.",
+        "Morgens mit Beeren und Honig toppen."
+      ],
+      "notizen": "",
+      "quelle": ""
+    }
+  ]
+}
