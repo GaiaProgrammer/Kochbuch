@@ -1,0 +1,722 @@
+/* =========================================================
+   Unser Kochbuch – App-Logik (ohne Frameworks, ohne Build)
+   ---------------------------------------------------------
+   Datenquelle:  rezepte.json im GitHub-Repository
+   Lesen:        jedes Gerät liest rezepte.json (ohne Anmeldung)
+   Schreiben:    Geräte mit GitHub-Token speichern direkt ins Repo
+   Einkaufsliste: liegt lokal auf dem jeweiligen Gerät
+   ========================================================= */
+(() => {
+  'use strict';
+
+  // ---------- Speicher (localStorage mit Fallback) ----------
+  const mem = {};
+  const store = {
+    get(key, fallback) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+      catch { return key in mem ? mem[key] : fallback; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); }
+      catch { mem[key] = value; }
+    }
+  };
+
+  const K = { daten: 'kb.daten', lokal: 'kb.lokalGeaendert', gh: 'kb.github', einkauf: 'kb.einkauf' };
+  const BEREICHE = ['Obst & Gemüse', 'Kühlregal', 'Fleisch & Fisch', 'Brot & Backwaren', 'Trockenware', 'Konserven', 'Gewürze', 'Vorrat', 'Tiefkühl', 'Getränke', 'Sonstiges'];
+  const EINHEITEN = ['g', 'kg', 'ml', 'l', 'Stk', 'EL', 'TL', 'Prise', 'Bund', 'Dose', 'Pck', 'Becher', 'Zehe', 'Scheibe'];
+
+  // ---------- Zustand ----------
+  const state = {
+    data: { version: 1, kategorien: [], rezepte: [] },
+    quelle: '',
+    filter: { kategorie: 'alle', tags: new Set(), suche: '' },
+    einkauf: store.get(K.einkauf, { rezepte: [], extra: [], erledigt: {} }),
+    gh: store.get(K.gh, { owner: '', repo: '', branch: 'main', pfad: 'rezepte.json', token: '' }),
+    lokalGeaendert: store.get(K.lokal, false),
+    busy: false
+  };
+  const ghBereit = () => Boolean(state.gh.owner && state.gh.repo && state.gh.token);
+
+  // ---------- Hilfsfunktionen ----------
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const app = $('#app');
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const slug = (s) => String(s).toLowerCase()
+    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'rezept';
+  const fmt = (n) => Number.isFinite(n) ? n.toLocaleString('de-DE', { maximumFractionDigits: 2 }) : '';
+  const parseMenge = (txt) => {
+    const t = String(txt ?? '').trim().replace(',', '.');
+    if (!t) return null;
+    if (/^\d+\s*\/\s*\d+$/.test(t)) { const [a, b] = t.split('/').map(Number); return b ? a / b : null; }
+    if (/^\d+\s+\d+\s*\/\s*\d+$/.test(t)) { const [w, f] = t.split(/\s+/); const [a, b] = f.split('/').map(Number); return Number(w) + a / b; }
+    const n = Number(t); return Number.isFinite(n) ? n : null;
+  };
+  const rezeptById = (id) => state.data.rezepte.find((r) => r.id === id);
+  const sortDe = (a, b) => a.localeCompare(b, 'de');
+
+  const icon = {
+    plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+    check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    user: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>',
+    back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+    search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>',
+    edit: '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>',
+    trash: '<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></svg>',
+    cart: '<svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>',
+    share: '<svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>',
+    x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    chev: '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'
+  };
+
+  function toast(msg, ms = 2600) {
+    const t = $('#toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), ms);
+  }
+
+  function bestaetigen(titel, text, okText = 'Löschen') {
+    return new Promise((resolve) => {
+      const m = $('#modal');
+      $('#modalTitle').textContent = titel; $('#modalText').textContent = text; $('#modalOk').textContent = okText;
+      m.hidden = false; $('#modalCancel').focus();
+      const done = (val) => { m.hidden = true; $('#modalOk').onclick = $('#modalCancel').onclick = null; resolve(val); };
+      $('#modalOk').onclick = () => done(true);
+      $('#modalCancel').onclick = () => done(false);
+      m.onclick = (e) => { if (e.target === m) done(false); };
+    });
+  }
+
+  // ---------- GitHub-Anbindung ----------
+  const b64encode = (str) => {
+    const bytes = new TextEncoder().encode(str); let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  };
+  const b64decode = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
+
+  const ghUrl = () => `https://api.github.com/repos/${encodeURIComponent(state.gh.owner)}/${encodeURIComponent(state.gh.repo)}/contents/${state.gh.pfad.split('/').map(encodeURIComponent).join('/')}`;
+  const ghHeaders = () => ({ Accept: 'application/vnd.github+json', Authorization: `Bearer ${state.gh.token}`, 'X-GitHub-Api-Version': '2022-11-28' });
+
+  async function ghLesen() {
+    const res = await fetch(`${ghUrl()}?ref=${encodeURIComponent(state.gh.branch)}&t=${Date.now()}`, { headers: ghHeaders(), cache: 'no-store' });
+    if (!res.ok) throw new Error(ghFehler(res.status));
+    const json = await res.json();
+    return { daten: JSON.parse(b64decode(json.content)), sha: json.sha };
+  }
+
+  async function ghSchreiben(daten, sha, nachricht) {
+    const res = await fetch(ghUrl(), {
+      method: 'PUT', headers: { ...ghHeaders(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: nachricht, content: b64encode(JSON.stringify(daten, null, 2) + '\n'), sha, branch: state.gh.branch })
+    });
+    if (!res.ok) { const e = new Error(ghFehler(res.status)); e.status = res.status; throw e; }
+    return res.json();
+  }
+
+  function ghFehler(status) {
+    if (status === 401) return 'GitHub lehnt den Token ab (401). Bitte Token prüfen.';
+    if (status === 403) return 'Keine Schreibrechte (403). Token braucht „Contents: Read and write“.';
+    if (status === 404) return 'Repository oder Datei nicht gefunden (404). Name, Branch und Pfad prüfen.';
+    if (status === 409) return 'Konflikt – jemand hat gleichzeitig gespeichert (409).';
+    if (status === 422) return 'GitHub konnte die Datei nicht annehmen (422).';
+    return `GitHub-Fehler ${status}`;
+  }
+
+  // ---------- Daten laden & speichern ----------
+  function normalisieren(d) {
+    const daten = { version: 1, kategorien: [], rezepte: [], ...d };
+    daten.rezepte = (daten.rezepte || []).map((r) => ({
+      id: r.id || slug(r.titel || 'rezept'), titel: r.titel || 'Ohne Titel', kategorie: r.kategorie || 'Ohne Kategorie',
+      tags: Array.isArray(r.tags) ? r.tags : [], portionen: Number(r.portionen) || 4, zeit: r.zeit ?? null,
+      zutaten: Array.isArray(r.zutaten) ? r.zutaten : [], zubereitung: Array.isArray(r.zubereitung) ? r.zubereitung : String(r.zubereitung || '').split('\n').filter(Boolean),
+      notizen: r.notizen || '', quelle: r.quelle || ''
+    }));
+    daten.rezepte.forEach((r) => { if (!daten.kategorien.includes(r.kategorie)) daten.kategorien.push(r.kategorie); });
+    return daten;
+  }
+
+  async function laden() {
+    try {
+      if (state.lokalGeaendert && !ghBereit()) {
+        state.data = normalisieren(store.get(K.daten, state.data)); state.quelle = 'lokal';
+      } else if (ghBereit()) {
+        const { daten } = await ghLesen(); state.data = normalisieren(daten); state.quelle = 'github';
+        store.set(K.daten, state.data);
+      } else {
+        const res = await fetch(`rezepte.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('rezepte.json nicht gefunden');
+        state.data = normalisieren(await res.json()); state.quelle = 'datei';
+        store.set(K.daten, state.data);
+      }
+    } catch (err) {
+      const cache = store.get(K.daten, null);
+      if (cache) { state.data = normalisieren(cache); state.quelle = 'offline'; toast('Offline – zuletzt geladene Rezepte werden angezeigt'); }
+      else { state.quelle = 'fehler'; console.error(err); }
+    }
+    syncbar();
+  }
+
+  // Jede Änderung läuft hierüber: mit Token frisch von GitHub holen, ändern, zurückschreiben.
+  async function aendern(mutation, nachricht) {
+    if (state.busy) return false;
+    state.busy = true; syncbar('Speichere …');
+    try {
+      if (ghBereit()) {
+        for (let versuch = 0; versuch < 2; versuch++) {
+          try {
+            const { daten, sha } = await ghLesen();
+            const neu = normalisieren(daten); mutation(neu);
+            await ghSchreiben(neu, sha, nachricht);
+            state.data = neu; store.set(K.daten, neu); state.quelle = 'github';
+            toast('Gespeichert und mit GitHub synchronisiert');
+            return true;
+          } catch (e) { if (e.status !== 409 || versuch === 1) throw e; }
+        }
+      } else {
+        mutation(state.data);
+        store.set(K.daten, state.data);
+        state.lokalGeaendert = true; store.set(K.lokal, true);
+        toast('Lokal gespeichert – zum Synchronisieren GitHub verbinden');
+        return true;
+      }
+    } catch (e) {
+      toast(e.message || 'Speichern fehlgeschlagen', 4500); console.error(e);
+      return false;
+    } finally { state.busy = false; syncbar(); }
+  }
+
+  function syncbar(text) {
+    const bar = $('#syncbar');
+    if (text) { bar.hidden = false; bar.textContent = text; return; }
+    if (state.lokalGeaendert && !ghBereit()) {
+      bar.hidden = false;
+      bar.innerHTML = 'Es gibt lokale Änderungen, die noch nicht im Repository sind. <a href="#/einstellungen">GitHub verbinden oder Datei exportieren</a>';
+    } else if (state.quelle === 'fehler') {
+      bar.hidden = false; bar.textContent = 'Rezepte konnten nicht geladen werden. Liegt rezepte.json neben index.html?';
+    } else { bar.hidden = true; }
+  }
+
+  // ---------- Einkaufsliste (lokal) ----------
+  const einkaufSpeichern = () => { store.set(K.einkauf, state.einkauf); badge(); };
+  const imEinkauf = (id) => state.einkauf.rezepte.find((e) => e.id === id);
+  function einkaufToggle(id) {
+    const r = rezeptById(id); if (!r) return;
+    if (imEinkauf(id)) { state.einkauf.rezepte = state.einkauf.rezepte.filter((e) => e.id !== id); toast(`„${r.titel}“ von der Einkaufsliste entfernt`); }
+    else { state.einkauf.rezepte.push({ id, portionen: r.portionen }); toast(`„${r.titel}“ zur Einkaufsliste hinzugefügt`); }
+    einkaufSpeichern();
+  }
+  function badge() {
+    const b = $('#einkaufBadge'); const n = state.einkauf.rezepte.length + state.einkauf.extra.filter((x) => !x.erledigt).length;
+    b.hidden = !n; b.textContent = n;
+  }
+
+  // Einheiten zusammenführen: kg→g, l→ml
+  const BASIS = { kg: ['g', 1000], l: ['ml', 1000], g: ['g', 1], ml: ['ml', 1] };
+  function einkaufsPositionen() {
+    const map = new Map();
+    state.einkauf.rezepte.forEach((e) => {
+      const r = rezeptById(e.id); if (!r) return;
+      const faktor = (e.portionen || r.portionen) / (r.portionen || 1);
+      r.zutaten.forEach((z) => {
+        const name = String(z.name || '').trim(); if (!name) return;
+        const roh = (z.einheit || '').trim();
+        const [einheit, mult] = BASIS[roh.toLowerCase()] || [roh, 1];
+        const key = `${name.toLowerCase()}|${einheit.toLowerCase()}`;
+        const pos = map.get(key) || { key, name, einheit, menge: 0, ohneMenge: false, bereich: z.bereich || 'Sonstiges', von: new Set() };
+        if (z.menge == null || z.menge === '') pos.ohneMenge = true; else pos.menge += Number(z.menge) * mult * faktor;
+        pos.von.add(r.titel); map.set(key, pos);
+      });
+    });
+    return [...map.values()].map((p) => {
+      let { menge, einheit } = p;
+      if (einheit === 'g' && menge >= 1000) { menge /= 1000; einheit = 'kg'; }
+      if (einheit === 'ml' && menge >= 1000) { menge /= 1000; einheit = 'l'; }
+      const anzeige = menge > 0 ? `${fmt(Math.round(menge * 100) / 100)} ${einheit}`.trim() : (p.ohneMenge ? 'nach Bedarf' : '');
+      return { ...p, anzeige, von: [...p.von] };
+    });
+  }
+
+  function einkaufAlsText() {
+    const pos = einkaufsPositionen(); const zeilen = ['Einkaufsliste'];
+    const gruppen = gruppieren(pos);
+    gruppen.forEach(([bereich, items]) => {
+      const offen = items.filter((p) => !state.einkauf.erledigt[p.key]); if (!offen.length) return;
+      zeilen.push('', bereich.toUpperCase());
+      offen.forEach((p) => zeilen.push(`- ${p.anzeige && p.anzeige !== 'nach Bedarf' ? p.anzeige + ' ' : ''}${p.name}`));
+    });
+    const extra = state.einkauf.extra.filter((x) => !x.erledigt);
+    if (extra.length) { zeilen.push('', 'SONSTIGES'); extra.forEach((x) => zeilen.push(`- ${x.text}`)); }
+    return zeilen.join('\n');
+  }
+
+  function gruppieren(pos) {
+    const g = new Map();
+    pos.forEach((p) => { const b = BEREICHE.includes(p.bereich) ? p.bereich : (p.bereich || 'Sonstiges'); if (!g.has(b)) g.set(b, []); g.get(b).push(p); });
+    const ordnung = (b) => { const i = BEREICHE.indexOf(b); return i < 0 ? 99 : i; };
+    return [...g.entries()].sort((a, b) => ordnung(a[0]) - ordnung(b[0]) || sortDe(a[0], b[0]))
+      .map(([b, items]) => [b, items.sort((x, y) => sortDe(x.name, y.name))]);
+  }
+
+  // ---------- Ansichten ----------
+  function setNav(name) {
+    document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === name));
+  }
+
+  function viewListe() {
+    setNav('rezepte');
+    const { rezepte, kategorien } = state.data; const f = state.filter;
+    const alleTags = new Map();
+    rezepte.forEach((r) => r.tags.forEach((t) => alleTags.set(t, (alleTags.get(t) || 0) + 1)));
+    const tagsSortiert = [...alleTags.entries()].sort((a, b) => b[1] - a[1] || sortDe(a[0], b[0]));
+
+    const q = f.suche.trim().toLowerCase();
+    const treffer = rezepte.filter((r) =>
+      (f.kategorie === 'alle' || r.kategorie === f.kategorie) &&
+      [...f.tags].every((t) => r.tags.includes(t)) &&
+      (!q || r.titel.toLowerCase().includes(q) || r.tags.some((t) => t.toLowerCase().includes(q)) || r.zutaten.some((z) => String(z.name).toLowerCase().includes(q)))
+    );
+    const katZahl = (k) => rezepte.filter((r) => r.kategorie === k).length;
+
+    const gruppen = kategorien.filter((k) => f.kategorie === 'alle' || k === f.kategorie)
+      .map((k) => [k, treffer.filter((r) => r.kategorie === k).sort((a, b) => sortDe(a.titel, b.titel))])
+      .filter(([, list]) => list.length);
+
+    app.innerHTML = `
+      <div class="page-head">
+        <div><h1>Rezepte</h1><p>${rezepte.length} Rezepte in ${kategorien.length} Kategorien</p></div>
+        <a class="btn" href="#/neu">${icon.plus} Neues Rezept</a>
+      </div>
+      <label class="search">${icon.search}<input type="search" id="suche" placeholder="Rezept, Zutat oder Tag suchen" value="${esc(f.suche)}" aria-label="Suche"></label>
+      <div class="chips" role="group" aria-label="Kategorien">
+        <button class="chip ${f.kategorie === 'alle' ? 'on' : ''}" data-kat="alle">Alle<span class="n">${rezepte.length}</span></button>
+        ${kategorien.map((k) => `<button class="chip ${f.kategorie === k ? 'on' : ''}" data-kat="${esc(k)}">${esc(k)}<span class="n">${katZahl(k)}</span></button>`).join('')}
+      </div>
+      ${tagsSortiert.length ? `
+      <details class="tagbox" ${f.tags.size ? 'open' : ''}>
+        <summary>Nach Tags filtern${f.tags.size ? ` (${f.tags.size} aktiv)` : ''} ${icon.chev}</summary>
+        <div class="chips wrap" role="group" aria-label="Tags">
+          ${tagsSortiert.map(([t, n]) => `<button class="chip tag ${f.tags.has(t) ? 'on' : ''}" data-tag="${esc(t)}">${esc(t)}<span class="n">${n}</span></button>`).join('')}
+          ${f.tags.size ? '<button class="linkbtn" id="tagsReset">Tags zurücksetzen</button>' : ''}
+        </div>
+      </details>` : ''}
+      <div id="ergebnis">
+        ${gruppen.length ? gruppen.map(([k, list]) => `
+          <section class="group">
+            <h2>${esc(k)} <small>${list.length}</small></h2>
+            <div class="grid">${list.map(karte).join('')}</div>
+          </section>`).join('') : `
+          <div class="empty"><h2>Keine Rezepte gefunden</h2><p>${rezepte.length ? 'Passe Suche, Kategorie oder Tags an.' : 'Lege dein erstes Rezept an.'}</p></div>`}
+      </div>`;
+
+    const suche = $('#suche');
+    suche.addEventListener('input', () => { f.suche = suche.value; const pos = suche.selectionStart; viewListe(); const s = $('#suche'); s.focus(); s.setSelectionRange(pos, pos); });
+    app.querySelectorAll('[data-kat]').forEach((b) => b.onclick = () => { f.kategorie = b.dataset.kat; viewListe(); });
+    app.querySelectorAll('[data-tag]').forEach((b) => b.onclick = () => { const t = b.dataset.tag; f.tags.has(t) ? f.tags.delete(t) : f.tags.add(t); viewListe(); });
+    const reset = $('#tagsReset'); if (reset) reset.onclick = () => { f.tags.clear(); viewListe(); };
+    app.querySelectorAll('[data-add]').forEach((b) => b.onclick = (e) => { e.preventDefault(); e.stopPropagation(); einkaufToggle(b.dataset.add); viewListe(); });
+  }
+
+  function karte(r) {
+    const drin = imEinkauf(r.id);
+    return `<a class="card" href="#/rezept/${encodeURIComponent(r.id)}">
+      <h3>${esc(r.titel)}</h3>
+      <div class="meta">
+        ${r.zeit ? `<span>${icon.clock}${esc(r.zeit)} Min.</span>` : ''}
+        <span>${icon.user}${esc(r.portionen)} Port.</span>
+        <span>${r.zutaten.length} Zutaten</span>
+      </div>
+      ${r.tags.length ? `<div class="tags">${r.tags.map((t) => `<span class="tag-pill">${esc(t)}</span>`).join('')}</div>` : ''}
+      <button class="icon-btn add ${drin ? 'on' : ''}" data-add="${esc(r.id)}" aria-label="${drin ? 'Von Einkaufsliste entfernen' : 'Zur Einkaufsliste'}" title="${drin ? 'Von Einkaufsliste entfernen' : 'Zur Einkaufsliste'}">${drin ? icon.check : icon.cart}</button>
+    </a>`;
+  }
+
+  function viewRezept(id) {
+    setNav('rezepte');
+    const r = rezeptById(id);
+    if (!r) { app.innerHTML = `<div class="empty"><h2>Rezept nicht gefunden</h2><p><a href="#/">Zur Übersicht</a></p></div>`; return; }
+    let port = imEinkauf(id)?.portionen || r.portionen;
+
+    const render = () => {
+      const f = port / r.portionen; const drin = imEinkauf(id);
+      app.innerHTML = `
+        <a class="back" href="#/">${icon.back} Alle Rezepte</a>
+        <div class="recipe-head">
+          <div>
+            <div class="eyebrow">${esc(r.kategorie)}</div>
+            <h1>${esc(r.titel)}</h1>
+            ${r.tags.length ? `<div class="tags">${r.tags.map((t) => `<span class="tag-pill">${esc(t)}</span>`).join('')}</div>` : ''}
+          </div>
+          <div class="recipe-actions">
+            <button class="btn ${drin ? 'ghost' : ''}" id="einkauf">${drin ? icon.check + ' Auf der Einkaufsliste' : icon.cart + ' Zur Einkaufsliste'}</button>
+            <a class="icon-btn" href="#/bearbeiten/${encodeURIComponent(r.id)}" aria-label="Bearbeiten" title="Bearbeiten">${icon.edit}</a>
+            <button class="icon-btn" id="loeschen" aria-label="Löschen" title="Löschen">${icon.trash}</button>
+          </div>
+        </div>
+        <div class="recipe-body">
+          <aside class="panel sticky">
+            <h2>Zutaten</h2>
+            <div class="portions">
+              <button class="icon-btn" id="minus" aria-label="Weniger Portionen">−</button>
+              <b>${port}</b> Portionen
+              <button class="icon-btn" id="plus" aria-label="Mehr Portionen">+</button>
+            </div>
+            <ul class="ing-list">
+              ${r.zutaten.map((z) => `<li><span class="qty">${z.menge != null && z.menge !== '' ? fmt(Math.round(z.menge * f * 100) / 100) + ' ' + esc(z.einheit || '') : ''}</span><span>${esc(z.name)}</span></li>`).join('') || '<li><span></span><span class="note">Keine Zutaten erfasst</span></li>'}
+            </ul>
+          </aside>
+          <div>
+            <section class="panel">
+              <h2>Zubereitung</h2>
+              ${r.zubereitung.length ? `<ol class="steps">${r.zubereitung.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : '<p class="note">Noch keine Zubereitung hinterlegt.</p>'}
+            </section>
+            ${r.notizen || r.quelle || r.zeit ? `
+            <section class="panel">
+              <h2>Hinweise</h2>
+              ${r.zeit ? `<p class="note">Zeitaufwand: ca. ${esc(r.zeit)} Minuten</p>` : ''}
+              ${r.notizen ? `<p class="note">${esc(r.notizen)}</p>` : ''}
+              ${r.quelle ? `<p class="note">Quelle: ${/^https?:\/\//.test(r.quelle) ? `<a href="${esc(r.quelle)}" target="_blank" rel="noopener">${esc(r.quelle)}</a>` : esc(r.quelle)}</p>` : ''}
+            </section>` : ''}
+          </div>
+        </div>`;
+
+      $('#minus').onclick = () => { if (port > 1) { port--; syncPort(); render(); } };
+      $('#plus').onclick = () => { port++; syncPort(); render(); };
+      $('#einkauf').onclick = () => {
+        if (imEinkauf(id)) einkaufToggle(id);
+        else { state.einkauf.rezepte.push({ id, portionen: port }); einkaufSpeichern(); toast(`„${r.titel}“ für ${port} Portionen zur Einkaufsliste hinzugefügt`); }
+        render();
+      };
+      $('#loeschen').onclick = async () => {
+        if (!(await bestaetigen('Rezept löschen?', `„${r.titel}“ wird dauerhaft aus der Sammlung entfernt.`))) return;
+        const ok = await aendern((d) => { d.rezepte = d.rezepte.filter((x) => x.id !== id); }, `Rezept gelöscht: ${r.titel}`);
+        if (ok) { state.einkauf.rezepte = state.einkauf.rezepte.filter((e) => e.id !== id); einkaufSpeichern(); location.hash = '#/'; }
+      };
+    };
+    const syncPort = () => { const e = imEinkauf(id); if (e) { e.portionen = port; einkaufSpeichern(); } };
+    render();
+  }
+
+  function viewEditor(id) {
+    setNav(id ? 'rezepte' : 'neu');
+    const vorlage = id ? rezeptById(id) : null;
+    if (id && !vorlage) { app.innerHTML = `<div class="empty"><h2>Rezept nicht gefunden</h2></div>`; return; }
+    const r = vorlage ? JSON.parse(JSON.stringify(vorlage)) : { titel: '', kategorie: state.data.kategorien[0] || '', tags: [], portionen: 4, zeit: '', zutaten: [{}, {}, {}], zubereitung: [], notizen: '', quelle: '' };
+    const alleTags = [...new Set(state.data.rezepte.flatMap((x) => x.tags))].sort(sortDe);
+
+    const zeile = (z = {}) => `
+      <div class="ing-row">
+        <input type="text" inputmode="decimal" class="menge" placeholder="Menge" value="${z.menge != null ? esc(String(z.menge).replace('.', ',')) : ''}" aria-label="Menge">
+        <input type="text" class="einheit" list="einheiten" placeholder="Einheit" value="${esc(z.einheit || '')}" aria-label="Einheit">
+        <input type="text" class="name" placeholder="Zutat" value="${esc(z.name || '')}" aria-label="Zutat">
+        <select class="bereich" aria-label="Bereich im Supermarkt">${BEREICHE.map((b) => `<option ${b === (z.bereich || 'Sonstiges') ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>
+        <button type="button" class="icon-btn del" aria-label="Zutat entfernen">${icon.x}</button>
+      </div>`;
+
+    app.innerHTML = `
+      <a class="back" href="${id ? '#/rezept/' + encodeURIComponent(id) : '#/'}">${icon.back} ${id ? 'Zurück zum Rezept' : 'Alle Rezepte'}</a>
+      <div class="page-head"><h1>${id ? 'Rezept bearbeiten' : 'Neues Rezept'}</h1></div>
+      <form class="form" id="form" novalidate>
+        <section class="panel form">
+          <label class="field">Titel<input type="text" name="titel" required value="${esc(r.titel)}" placeholder="z. B. Kartoffelgratin"></label>
+          <div class="row">
+            <label class="field">Kategorie
+              <select name="kategorie">
+                ${state.data.kategorien.map((k) => `<option ${k === r.kategorie ? 'selected' : ''}>${esc(k)}</option>`).join('')}
+                <option value="__neu">+ Neue Kategorie …</option>
+              </select>
+            </label>
+            <label class="field" id="neuKatFeld" hidden>Neue Kategorie<input type="text" name="neuKat" placeholder="z. B. Grillen"></label>
+            <label class="field">Portionen<input type="number" name="portionen" min="1" value="${esc(r.portionen)}"></label>
+            <label class="field">Zeit (Minuten)<input type="number" name="zeit" min="0" value="${esc(r.zeit ?? '')}"></label>
+          </div>
+          <label class="field">Tags <small>mit Komma trennen</small>
+            <input type="text" name="tags" list="tagliste" value="${esc(r.tags.join(', '))}" placeholder="vegetarisch, schnell, Pasta">
+          </label>
+          ${alleTags.length ? `<div class="chips wrap" style="padding-top:0">${alleTags.map((t) => `<button type="button" class="chip tag" data-addtag="${esc(t)}">+ ${esc(t)}</button>`).join('')}</div>` : ''}
+        </section>
+        <section class="panel">
+          <h2>Zutaten <small style="font:400 .85rem var(--font-body);color:var(--muted)">für die oben angegebenen Portionen</small></h2>
+          <div class="ing-row ing-head" aria-hidden="true"><span>Menge</span><span>Einheit</span><span>Zutat</span><span>Bereich</span><span></span></div>
+          <div class="ing-rows" id="zutaten">${(r.zutaten.length ? r.zutaten : [{}]).map(zeile).join('')}</div>
+          <div class="btn-row"><button type="button" class="btn ghost small" id="zeileNeu">${icon.plus} Zutat hinzufügen</button></div>
+          <datalist id="einheiten">${EINHEITEN.map((e) => `<option value="${e}">`).join('')}</datalist>
+          <datalist id="tagliste">${alleTags.map((t) => `<option value="${esc(t)}">`).join('')}</datalist>
+        </section>
+        <section class="panel form">
+          <label class="field">Zubereitung <small>ein Arbeitsschritt pro Zeile</small>
+            <textarea name="zubereitung" placeholder="Kartoffeln schälen …&#10;Sahne erhitzen …">${esc(r.zubereitung.join('\n'))}</textarea>
+          </label>
+          <label class="field">Notizen<textarea name="notizen" style="min-height:80px">${esc(r.notizen)}</textarea></label>
+          <label class="field">Quelle <small>Buch, Seite oder Link</small><input type="text" name="quelle" value="${esc(r.quelle)}"></label>
+        </section>
+        <div class="form-actions">
+          <a class="btn ghost" href="${id ? '#/rezept/' + encodeURIComponent(id) : '#/'}">Abbrechen</a>
+          <button class="btn" type="submit" id="speichern">${icon.check} Speichern</button>
+        </div>
+      </form>`;
+
+    const form = $('#form'); const liste = $('#zutaten');
+    const katSel = form.kategorie; const neuKatFeld = $('#neuKatFeld');
+    const katCheck = () => { neuKatFeld.hidden = katSel.value !== '__neu'; if (!neuKatFeld.hidden) form.neuKat.focus(); };
+    katSel.onchange = katCheck; if (!state.data.kategorien.length) { katSel.value = '__neu'; neuKatFeld.hidden = false; }
+
+    $('#zeileNeu').onclick = () => { liste.insertAdjacentHTML('beforeend', zeile()); liste.lastElementChild.querySelector('.menge').focus(); };
+    liste.addEventListener('click', (e) => { const b = e.target.closest('.del'); if (b) b.closest('.ing-row').remove(); });
+    app.querySelectorAll('[data-addtag]').forEach((b) => b.onclick = () => {
+      const cur = form.tags.value.split(',').map((s) => s.trim()).filter(Boolean);
+      if (!cur.includes(b.dataset.addtag)) cur.push(b.dataset.addtag);
+      form.tags.value = cur.join(', ');
+    });
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const titel = form.titel.value.trim();
+      if (!titel) { toast('Bitte einen Titel eingeben'); form.titel.focus(); return; }
+      let kategorie = katSel.value;
+      if (kategorie === '__neu') { kategorie = form.neuKat.value.trim(); if (!kategorie) { toast('Bitte einen Namen für die neue Kategorie eingeben'); form.neuKat.focus(); return; } }
+
+      const zutaten = [...liste.querySelectorAll('.ing-row')].map((row) => ({
+        menge: parseMenge(row.querySelector('.menge').value),
+        einheit: row.querySelector('.einheit').value.trim(),
+        name: row.querySelector('.name').value.trim(),
+        bereich: row.querySelector('.bereich').value
+      })).filter((z) => z.name);
+
+      const neu = {
+        id: vorlage ? vorlage.id : '',
+        titel, kategorie,
+        tags: [...new Set(form.tags.value.split(',').map((s) => s.trim()).filter(Boolean))],
+        portionen: Math.max(1, parseInt(form.portionen.value, 10) || 4),
+        zeit: form.zeit.value ? Number(form.zeit.value) : null,
+        zutaten,
+        zubereitung: form.zubereitung.value.split('\n').map((s) => s.trim()).filter(Boolean),
+        notizen: form.notizen.value.trim(),
+        quelle: form.quelle.value.trim()
+      };
+
+      $('#speichern').disabled = true;
+      const ok = await aendern((d) => {
+        if (!d.kategorien.includes(kategorie)) d.kategorien.push(kategorie);
+        if (vorlage) {
+          const i = d.rezepte.findIndex((x) => x.id === vorlage.id);
+          if (i >= 0) d.rezepte[i] = neu; else d.rezepte.push(neu);
+        } else {
+          let base = slug(titel), idNeu = base, n = 2;
+          while (d.rezepte.some((x) => x.id === idNeu)) idNeu = `${base}-${n++}`;
+          neu.id = idNeu; d.rezepte.push(neu);
+        }
+      }, `${vorlage ? 'Rezept geändert' : 'Neues Rezept'}: ${titel}`);
+      const btn = $('#speichern'); if (btn) btn.disabled = false;
+      if (ok) location.hash = `#/rezept/${encodeURIComponent(neu.id)}`;
+    };
+  }
+
+  function viewEinkauf() {
+    setNav('einkauf');
+    const e = state.einkauf;
+    const plan = e.rezepte.map((x) => ({ ...x, r: rezeptById(x.id) })).filter((x) => x.r);
+    const pos = einkaufsPositionen();
+    const gruppen = gruppieren(pos);
+    const offen = pos.filter((p) => !e.erledigt[p.key]).length + e.extra.filter((x) => !x.erledigt).length;
+
+    app.innerHTML = `
+      <div class="page-head">
+        <div><h1>Einkaufsliste</h1><p>${plan.length ? `${plan.length} Gerichte · ${offen} offene Positionen` : 'Noch keine Gerichte ausgewählt'}</p></div>
+      </div>
+      <div class="shop-layout">
+        <section class="panel">
+          ${pos.length || e.extra.length ? `
+          <div class="shop-actions">
+            <button class="btn" id="teilen">${icon.share} Teilen</button>
+            <button class="btn ghost" id="kopieren">Als Text kopieren</button>
+            <button class="btn ghost" id="leeren">Liste leeren</button>
+          </div>
+          ${gruppen.map(([b, items]) => `
+            <div class="shop-section">
+              <h3>${esc(b)}</h3>
+              <ul class="check-list">${items.map((p) => `
+                <li class="${e.erledigt[p.key] ? 'done' : ''}"><label>
+                  <input type="checkbox" data-key="${esc(p.key)}" ${e.erledigt[p.key] ? 'checked' : ''}>
+                  <span class="txt">${esc(p.name)}<span class="from">${esc(p.von.join(', '))}</span></span>
+                  <span class="qty txt">${esc(p.anzeige)}</span>
+                </label></li>`).join('')}
+              </ul>
+            </div>`).join('')}
+          ${e.extra.length ? `
+            <div class="shop-section"><h3>Zusätzlich</h3>
+              <ul class="check-list">${e.extra.map((x, i) => `
+                <li class="${x.erledigt ? 'done' : ''}"><label>
+                  <input type="checkbox" data-extra="${i}" ${x.erledigt ? 'checked' : ''}>
+                  <span class="txt">${esc(x.text)}</span>
+                  <button class="icon-btn" data-delextra="${i}" aria-label="Entfernen" style="margin-left:auto;width:30px;height:30px">${icon.x}</button>
+                </label></li>`).join('')}
+              </ul></div>` : ''}
+          ` : `<div class="empty" style="padding:1.5rem 0"><h2>Die Liste ist leer</h2><p>Wähle in der <a href="#/">Rezeptübersicht</a> Gerichte über das Einkaufswagen-Symbol aus.</p></div>`}
+          <form class="add-extra" id="extraForm">
+            <input type="text" id="extraText" placeholder="Weiteres hinzufügen, z. B. Spülmittel" aria-label="Weiteren Artikel hinzufügen">
+            <button class="btn ghost" type="submit">${icon.plus}</button>
+          </form>
+        </section>
+        <aside class="panel side">
+          <h2>Wochenplan</h2>
+          ${plan.length ? `<ul class="plan-list">${plan.map((x) => `
+            <li>
+              <a href="#/rezept/${encodeURIComponent(x.id)}">${esc(x.r.titel)}</a>
+              <span class="stepper">
+                <button data-pm="${esc(x.id)}" data-d="-1" aria-label="Weniger Portionen">−</button>
+                ${x.portionen} P.
+                <button data-pm="${esc(x.id)}" data-d="1" aria-label="Mehr Portionen">+</button>
+              </span>
+              <button class="icon-btn" data-raus="${esc(x.id)}" aria-label="Aus dem Wochenplan entfernen" style="width:30px;height:30px">${icon.x}</button>
+            </li>`).join('')}</ul>` : '<p class="note">Gerichte, die du auswählst, erscheinen hier. Die Mengen werden automatisch zusammengerechnet.</p>'}
+          <div class="btn-row"><a class="btn ghost small" href="#/">${icon.plus} Gericht auswählen</a></div>
+        </aside>
+      </div>`;
+
+    app.querySelectorAll('[data-key]').forEach((c) => c.onchange = () => { c.checked ? (e.erledigt[c.dataset.key] = true) : delete e.erledigt[c.dataset.key]; einkaufSpeichern(); viewEinkauf(); });
+    app.querySelectorAll('[data-extra]').forEach((c) => c.onchange = () => { e.extra[c.dataset.extra].erledigt = c.checked; einkaufSpeichern(); viewEinkauf(); });
+    app.querySelectorAll('[data-delextra]').forEach((b) => b.onclick = (ev) => { ev.preventDefault(); e.extra.splice(Number(b.dataset.delextra), 1); einkaufSpeichern(); viewEinkauf(); });
+    app.querySelectorAll('[data-pm]').forEach((b) => b.onclick = () => { const x = imEinkauf(b.dataset.pm); x.portionen = Math.max(1, x.portionen + Number(b.dataset.d)); einkaufSpeichern(); viewEinkauf(); });
+    app.querySelectorAll('[data-raus]').forEach((b) => b.onclick = () => { e.rezepte = e.rezepte.filter((x) => x.id !== b.dataset.raus); einkaufSpeichern(); viewEinkauf(); });
+    $('#extraForm').onsubmit = (ev) => { ev.preventDefault(); const t = $('#extraText').value.trim(); if (!t) return; e.extra.push({ text: t, erledigt: false }); einkaufSpeichern(); viewEinkauf(); $('#extraText').focus(); };
+
+    const kopieren = async () => {
+      const text = einkaufAlsText();
+      try { await navigator.clipboard.writeText(text); toast('Einkaufsliste kopiert'); }
+      catch {
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast('Einkaufsliste kopiert'); } catch { toast('Kopieren nicht möglich'); }
+        ta.remove();
+      }
+    };
+    const teilen = $('#teilen'); if (teilen) teilen.onclick = async () => {
+      const text = einkaufAlsText();
+      if (navigator.share) { try { await navigator.share({ title: 'Einkaufsliste', text }); } catch (err) { if (err.name !== 'AbortError') kopieren(); } }
+      else kopieren();
+    };
+    const kop = $('#kopieren'); if (kop) kop.onclick = kopieren;
+    const leer = $('#leeren'); if (leer) leer.onclick = async () => {
+      if (!(await bestaetigen('Einkaufsliste leeren?', 'Alle ausgewählten Gerichte und zusätzlichen Artikel werden entfernt.', 'Leeren'))) return;
+      state.einkauf = { rezepte: [], extra: [], erledigt: {} }; einkaufSpeichern(); viewEinkauf();
+    };
+  }
+
+  function viewEinstellungen() {
+    setNav('einstellungen');
+    const g = state.gh; const verbunden = ghBereit();
+    const quelleText = { github: 'direkt aus dem GitHub-Repository', datei: 'aus rezepte.json (nur lesen)', lokal: 'aus dem lokalen Speicher dieses Geräts', offline: 'aus dem Offline-Speicher', fehler: 'nicht geladen' }[state.quelle] || '';
+
+    app.innerHTML = `
+      <div class="page-head"><div><h1>Synchronisation</h1><p>Rezepte werden ${esc(quelleText)} geladen.</p></div></div>
+      <div class="settings">
+        <section class="panel">
+          <h2><span class="status-dot ${verbunden ? 'ok' : 'warn'}"></span>${verbunden ? 'Mit GitHub verbunden – Bearbeiten aktiv' : 'Nur-Lesen-Modus'}</h2>
+          <p class="help">${verbunden
+            ? 'Neue und geänderte Rezepte werden sofort in <code>rezepte.json</code> im Repository gespeichert. Andere Geräte sehen sie nach dem nächsten Öffnen der App (bei GitHub Pages ca. 1 Minute Verzögerung).'
+            : 'Alle Geräte können Rezepte lesen. Zum Anlegen und Bearbeiten auf diesem Gerät trage unten deinen GitHub-Zugang ein. Familienmitglieder, die nur nachschauen, brauchen das nicht.'}</p>
+        </section>
+        <section class="panel">
+          <h2>GitHub-Zugang</h2>
+          <form class="form" id="ghForm">
+            <div class="row">
+              <label class="field">GitHub-Benutzername<input type="text" name="owner" value="${esc(g.owner)}" autocomplete="off" autocapitalize="off" placeholder="z. B. mnoll"></label>
+              <label class="field">Repository<input type="text" name="repo" value="${esc(g.repo)}" autocomplete="off" autocapitalize="off" placeholder="z. B. kochbuch"></label>
+            </div>
+            <div class="row">
+              <label class="field">Branch<input type="text" name="branch" value="${esc(g.branch)}" autocapitalize="off"></label>
+              <label class="field">Pfad zur Datei<input type="text" name="pfad" value="${esc(g.pfad)}" autocapitalize="off"></label>
+            </div>
+            <label class="field">Persönlicher Zugriffstoken <small>wird nur auf diesem Gerät gespeichert</small>
+              <input type="password" name="token" value="${esc(g.token)}" autocomplete="off" placeholder="github_pat_…">
+            </label>
+            <div class="btn-row">
+              <button class="btn" type="submit">Speichern & testen</button>
+              ${verbunden ? '<button class="btn ghost" type="button" id="trennen">Zugang von diesem Gerät entfernen</button>' : ''}
+            </div>
+          </form>
+          <div class="help">So erstellst du den Token (kostenlos):
+            <ol>
+              <li>Auf github.com: Profilbild → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
+              <li>Repository access: „Only select repositories“ → dein Kochbuch-Repository.</li>
+              <li>Permissions → Repository permissions → Contents: „Read and write“.</li>
+              <li>Token kopieren und hier einfügen.</li>
+            </ol>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>Datensicherung</h2>
+          <p class="help">Exportiere alle Rezepte als <code>rezepte.json</code> – z. B. als Backup oder um sie in VS Code zu bearbeiten. Beim Import wird die aktuelle Sammlung ersetzt.</p>
+          <div class="btn-row">
+            <button class="btn ghost" id="export">Rezepte exportieren</button>
+            <label class="btn ghost" style="cursor:pointer">Rezepte importieren<input type="file" id="import" accept="application/json,.json" hidden></label>
+            <button class="btn ghost" id="neuLaden">Neu laden</button>
+          </div>
+        </section>
+      </div>`;
+
+    $('#ghForm').onsubmit = async (e) => {
+      e.preventDefault(); const f = e.target;
+      state.gh = { owner: f.owner.value.trim(), repo: f.repo.value.trim(), branch: f.branch.value.trim() || 'main', pfad: f.pfad.value.trim() || 'rezepte.json', token: f.token.value.trim() };
+      store.set(K.gh, state.gh);
+      if (!ghBereit()) { toast('Bitte Benutzername, Repository und Token ausfüllen'); return; }
+      try {
+        const { daten } = await ghLesen();
+        if (state.lokalGeaendert && await bestaetigen('Lokale Änderungen übertragen?', 'Auf diesem Gerät gibt es Änderungen, die noch nicht im Repository sind. Sollen sie jetzt hochgeladen werden? (Abbrechen = Stand aus GitHub übernehmen)', 'Hochladen')) {
+          const lokal = state.data;
+          await aendern((d) => { d.kategorien = lokal.kategorien; d.rezepte = lokal.rezepte; }, 'Lokale Änderungen übernommen');
+        } else { state.data = normalisieren(daten); store.set(K.daten, state.data); }
+        state.lokalGeaendert = false; store.set(K.lokal, false); state.quelle = 'github';
+        toast('Verbindung erfolgreich – Bearbeiten ist aktiv'); syncbar(); viewEinstellungen();
+      } catch (err) { toast(err.message, 5000); }
+    };
+    const tr = $('#trennen'); if (tr) tr.onclick = () => { state.gh.token = ''; store.set(K.gh, state.gh); toast('Token von diesem Gerät entfernt'); viewEinstellungen(); };
+    $('#export').onclick = () => {
+      const blob = new Blob([JSON.stringify(state.data, null, 2) + '\n'], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'rezepte.json';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    $('#import').onchange = async (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      try {
+        const daten = normalisieren(JSON.parse(await file.text()));
+        if (!(await bestaetigen('Rezepte importieren?', `${daten.rezepte.length} Rezepte werden geladen und ersetzen die aktuelle Sammlung.`, 'Importieren'))) return;
+        await aendern((d) => { d.kategorien = daten.kategorien; d.rezepte = daten.rezepte; }, `Import: ${daten.rezepte.length} Rezepte`);
+        viewEinstellungen();
+      } catch { toast('Die Datei ist kein gültiges Rezept-JSON'); }
+    };
+    $('#neuLaden').onclick = async () => { await laden(); toast('Rezepte neu geladen'); viewEinstellungen(); };
+  }
+
+  // ---------- Router ----------
+  function route() {
+    const [, seite, param] = (location.hash || '#/').split('/');
+    const id = param ? decodeURIComponent(param) : '';
+    if (seite === 'rezept') viewRezept(id);
+    else if (seite === 'neu') viewEditor();
+    else if (seite === 'bearbeiten') viewEditor(id);
+    else if (seite === 'einkauf') viewEinkauf();
+    else if (seite === 'einstellungen') viewEinstellungen();
+    else viewListe();
+    if (seite !== undefined && seite !== '') window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('hashchange', route);
+  // Beim Zurückkehren in die App (z. B. vom Startbildschirm) neue Rezepte holen
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState === 'visible' && !state.busy && !location.hash.startsWith('#/bearbeiten') && !location.hash.startsWith('#/neu') && !location.hash.startsWith('#/einstellungen')) {
+      await laden(); route();
+    }
+  });
+
+  (async () => {
+    badge();
+    await laden();
+    route();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  })();
+})();
