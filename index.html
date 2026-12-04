@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Unser Kochbuch</title>
+  <meta name="description" content="Rezeptesammlung und Einkaufsliste für die Wochenplanung">
+  <meta name="theme-color" content="#b5532f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kochbuch">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand" aria-label="Zur Rezeptübersicht">
+      <img src="icons/icon-192.png" alt="" width="32" height="32">
+      <span>Unser Kochbuch</span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#/" data-nav="rezepte">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4z"/><path d="M8 8h7M8 12h7"/></svg>
+        <span>Rezepte</span>
+      </a>
+      <a href="#/einkauf" data-nav="einkauf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
+        <span>Einkauf</span><b class="badge" id="einkaufBadge" hidden></b>
+      </a>
+      <a href="#/neu" data-nav="neu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Neu</span>
+      </a>
+      <a href="#/einstellungen" data-nav="einstellungen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        <span>Sync</span>
+      </a>
+    </nav>
+  </header>
+
+  <div class="syncbar" id="syncbar" hidden></div>
+
+  <main id="app" tabindex="-1">
+    <p class="loading">Rezepte werden geladen …</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+      <div class="modal-actions">
+        <button class="btn ghost" id="modalCancel">Abbrechen</button>
+        <button class="btn danger" id="modalOk">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
