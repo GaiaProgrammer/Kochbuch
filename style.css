@@ -304,3 +304,11 @@ textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
 .modal-actions { display: flex; justify-content: flex-end; gap: .5rem; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ----- Import ----- */
+.import-bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: -.25rem 0 1rem; color: var(--muted); font-size: .9rem; }
+.hinweis { background: var(--herb-soft); color: var(--text); border-radius: var(--radius-sm); padding: .65rem .9rem; margin-bottom: 1rem; font-size: .92rem; }
+.hinweis.fehler { background: var(--accent-soft); }
+a.chip { text-decoration: none; }
+.plan-list li .from { display: block; font-size: .8rem; color: var(--faint); font-weight: 400; }
+[hidden] { display: none !important; }
