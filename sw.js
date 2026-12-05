@@ -1,7 +1,7 @@
 // Service Worker: macht die App offline-fähig.
 // Strategie: immer zuerst das Netz (aktuellste Version), nur offline der Zwischenspeicher.
 // Bei Änderungen an der App die Versionsnummer erhöhen.
-const VERSION = 'kochbuch-v4';
+const VERSION = 'kochbuch-v5';
 const APP_SHELL = [
   './',
   './index.html',

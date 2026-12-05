@@ -67,15 +67,16 @@
     [/^(stk\.?|stück|st\.)$/i, 'Stk'], [/^(cl)$/i, 'cl'], [/^(tasse|tassen)$/i, 'Tasse'], [/^(glas|gläser)$/i, 'Glas'], [/^(zweig|zweige)$/i, 'Zweig']
   ];
   const BEREICH_RATEN = [
-    [/salz|pfeffer|paprikapulver|curry|kümmel|zimt|muskat|oregano|thymian|majoran|rosmarin|chili|kreuzkümmel|gewürz|lorbeer|basilikum, getr|vanille/i, 'Gewürze'],
-    [/hähnchen|huhn|pute|rind|schwein|hack|speck|schinken|wurst|lachs|fisch|thunfisch|garnele|filet|steak/i, 'Fleisch & Fisch'],
+    [/salz|pfeffer|paprikapulver|curry|kümmel|zimt|muskat|oregano|thymian|majoran|rosmarin|chili|kreuzkümmel|gewürz|lorbeer|basilikum, getr|vanille|bohnenkraut|nelke|piment|kurkuma|koriander, gem|pfefferkörner/i, 'Gewürze'],
+    [/hähnchen|huhn|pute|rind|schwein|hack|speck|schinken|wurst|würstchen|salami|lachs|fisch|thunfisch|garnele|filet|steak/i, 'Fleisch & Fisch'],
     [/milch|butter|sahne|schmand|quark|joghurt|käse|parmesan|mozzarella|feta|\bei\b|eier|crème|creme fraiche|frischkäse|tofu/i, 'Kühlregal'],
     [/tiefkühl|tk-|tk /i, 'Tiefkühl'],
     [/brot|brötchen|toast|baguette|wrap|tortilla/i, 'Brot & Backwaren'],
+    [/olivenöl|rapsöl|sonnenblumenöl|pflanzenöl|\böl\b/i, 'Vorrat'],
     [/passiert|tomatenmark|dose|mais|kichererbsen|kidney|bohnen, dose|kokosmilch|oliven/i, 'Konserven'],
-    [/mehl|zucker|nudel|spaghetti|pasta|reis|linsen|haferflocken|grieß|backpulver|hefe|stärke|couscous|bulgur|semmelbrösel|lasagne/i, 'Trockenware'],
+    [/mehl|zucker|nudel|spaghetti|pasta|reis|linsen|haferflocken|grieß|backpulver|hefe|stärke|couscous|bulgur|semmelbrösel|lasagne|getrocknet|graupen/i, 'Trockenware'],
     [/öl|essig|brühe|fond|senf|honig|ketchup|sojasauce|sojasoße|marmelade|sirup|wein/i, 'Vorrat'],
-    [/zwiebel|knoblauch|karotte|möhre|kartoffel|tomate|paprika|zucchini|gurke|salat|spinat|lauch|porree|sellerie|pilz|champignon|brokkoli|blumenkohl|kohl|apfel|banane|zitrone|limette|beere|petersilie|schnittlauch|basilikum|ingwer|avocado|aubergine|kürbis|frühlingszwiebel|obst|gemüse/i, 'Obst & Gemüse'],
+    [/zwiebel|knoblauch|karotte|möhre|kartoffel|tomate|paprika|zucchini|gurke|salat|spinat|lauch|porree|sellerie|pilz|champignon|brokkoli|blumenkohl|kohl|apfel|banane|zitrone|limette|beere|petersilie|schnittlauch|basilikum|ingwer|avocado|aubergine|kürbis|frühlingszwiebel|suppengrün|suppengemüse|obst|gemüse/i, 'Obst & Gemüse'],
     [/wasser|saft|bier|cola/i, 'Getränke']
   ];
   const bereichRaten = (name) => (BEREICH_RATEN.find(([re]) => re.test(name)) || [null, 'Sonstiges'])[1];
@@ -845,7 +846,7 @@
   // ---------- Import-Ansichten ----------
   function bookmarkletCode() {
     const app = location.origin + location.pathname.replace(/index\.html$/, '');
-    return `javascript:(()=>{const A=${JSON.stringify(app)};const f=x=>Array.isArray(x)?x.flatMap(f):x&&typeof x==='object'?(x['@graph']?f(x['@graph']):[x]):[];let R=null;document.querySelectorAll('script[type="application/ld+json"]').forEach(s=>{try{f(JSON.parse(s.textContent)).forEach(o=>{if(!R&&[].concat(o['@type']||[]).includes('Recipe'))R=o})}catch(e){}});let d;if(R){d={name:R.name,recipeYield:R.recipeYield,totalTime:R.totalTime||R.cookTime,recipeIngredient:R.recipeIngredient||R.ingredients||[],recipeInstructions:R.recipeInstructions,quelle:location.href}}else{const s=String(getSelection()).trim();if(!s){alert('Kein Rezept erkannt. Markiere den Rezepttext und tippe das Lesezeichen erneut an.');return}d={text:s,quelle:location.href}}location.href=A+'#/web/'+encodeURIComponent(JSON.stringify(d))})();`;
+    return `javascript:(()=>{const A=${JSON.stringify(app)};const L=[];const w=x=>{if(Array.isArray(x))x.forEach(w);else if(x&&typeof x==='object'){if([].concat(x['@type']||[]).includes('Recipe'))L.push(x);Object.values(x).forEach(w)}};document.querySelectorAll('script[type="application/ld+json"]').forEach(s=>{try{w(JSON.parse(s.textContent))}catch(e){}});const n=o=>[].concat(o.recipeIngredient||o.ingredients||[]).length;L.sort((a,b)=>n(b)-n(a));const R=L.find(n);let d;if(R){d={name:R.name,recipeYield:R.recipeYield,totalTime:R.totalTime||R.cookTime,recipeIngredient:R.recipeIngredient||R.ingredients||[],recipeInstructions:R.recipeInstructions,quelle:location.href}}else{const s=String(getSelection()).trim();if(!s){alert('Kein Rezept erkannt. Markiere den Rezepttext und tippe das Lesezeichen erneut an.');return}d={text:s,quelle:location.href}}location.href=A+'#/web/'+encodeURIComponent(JSON.stringify(d))})();`;
   }
 
   function viewImport(art) {
