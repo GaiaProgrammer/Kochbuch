@@ -1,7 +1,7 @@
 // Service Worker: macht die App offline-fähig.
 // Bei Änderungen an index.html, style.css oder app.js die Versionsnummer erhöhen,
 // damit alle Geräte die neue Fassung laden.
-const VERSION = 'kochbuch-v1';
+const VERSION = 'kochbuch-v2';
 const APP_SHELL = [
   './',
   './index.html',

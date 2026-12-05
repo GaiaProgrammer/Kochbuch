@@ -22,8 +22,8 @@
     }
   };
 
-  const K = { daten: 'kb.daten', lokal: 'kb.lokalGeaendert', gh: 'kb.github', einkauf: 'kb.einkauf' };
-  const BEREICHE = ['Obst & Gemüse', 'Kühlregal', 'Fleisch & Fisch', 'Brot & Backwaren', 'Trockenware', 'Konserven', 'Gewürze', 'Vorrat', 'Tiefkühl', 'Getränke', 'Sonstiges'];
+  const K = { daten: 'kb.daten', lokal: 'kb.lokalGeaendert', gh: 'kb.github', einkauf: 'kb.einkauf', woche: 'kb.woche' };
+  const BEREICHE = ['Obst & Gemüse', 'Kühlregal', 'Fleisch & Fisch', 'Brot & Backwaren', 'Trockenware', 'Konserven', 'Gewürze', 'Vorrat', 'Tiefkühl', 'Getränke', 'Drogerie', 'Sonstiges'];
   const EINHEITEN = ['g', 'kg', 'ml', 'l', 'Stk', 'EL', 'TL', 'Prise', 'Bund', 'Dose', 'Pck', 'Becher', 'Zehe', 'Scheibe'];
 
   // ---------- Zustand ----------
@@ -31,7 +31,8 @@
     data: { version: 1, kategorien: [], rezepte: [] },
     quelle: '',
     filter: { kategorie: 'alle', tags: new Set(), suche: '' },
-    einkauf: store.get(K.einkauf, { rezepte: [], extra: [], erledigt: {} }),
+    einkauf: { rezepte: [], extra: [], erledigt: {}, bestand: {}, aktiviert: {}, ...store.get(K.einkauf, {}) },
+    woche: store.get(K.woche, { rezepte: [], seit: null }),
     gh: store.get(K.gh, { owner: '', repo: '', branch: 'main', pfad: 'rezepte.json', token: '' }),
     lokalGeaendert: store.get(K.lokal, false),
     busy: false
@@ -68,7 +69,8 @@
     cart: '<svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>',
     share: '<svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>',
     x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-    chev: '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'
+    chev: '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
+    more: '<svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></svg>'
   };
 
   function toast(msg, ms = 2600) {
@@ -135,6 +137,7 @@
       notizen: r.notizen || '', quelle: r.quelle || ''
     }));
     daten.rezepte.forEach((r) => { if (!daten.kategorien.includes(r.kategorie)) daten.kategorien.push(r.kategorie); });
+    daten.vorrat = Array.isArray(daten.vorrat) ? daten.vorrat : [];
     return daten;
   }
 
@@ -215,6 +218,11 @@
 
   // Einheiten zusammenführen: kg→g, l→ml
   const BASIS = { kg: ['g', 1000], l: ['ml', 1000], g: ['g', 1], ml: ['ml', 1] };
+  function mengeText(menge, einheit, ohneMenge) {
+    if (einheit === 'g' && menge >= 1000) { menge /= 1000; einheit = 'kg'; }
+    if (einheit === 'ml' && menge >= 1000) { menge /= 1000; einheit = 'l'; }
+    return menge > 0 ? `${fmt(Math.round(menge * 100) / 100)} ${einheit}`.trim() : (ohneMenge ? 'nach Bedarf' : '');
+  }
   function einkaufsPositionen() {
     const map = new Map();
     state.einkauf.rezepte.forEach((e) => {
@@ -230,25 +238,41 @@
         pos.von.add(r.titel); map.set(key, pos);
       });
     });
-    return [...map.values()].map((p) => {
-      let { menge, einheit } = p;
-      if (einheit === 'g' && menge >= 1000) { menge /= 1000; einheit = 'kg'; }
-      if (einheit === 'ml' && menge >= 1000) { menge /= 1000; einheit = 'l'; }
-      const anzeige = menge > 0 ? `${fmt(Math.round(menge * 100) / 100)} ${einheit}`.trim() : (p.ohneMenge ? 'nach Bedarf' : '');
-      return { ...p, anzeige, von: [...p.von] };
+    return [...map.values()].map((p) => ({ ...p, menge: Math.round(p.menge * 100) / 100, anzeige: mengeText(p.menge, p.einheit, p.ohneMenge), von: [...p.von] }));
+  }
+
+  // Vorratsartikel (z. B. Salz, Pfeffer) werden nur auf Wunsch eingekauft
+  const istVorrat = (name) => (state.data.vorrat || []).some((v) => v.toLowerCase() === String(name).toLowerCase());
+
+  // Rezept-Zutaten und manuell hinzugefügte Artikel in einer gemeinsamen Liste
+  function allePositionen() {
+    const e = state.einkauf;
+    const rezeptPos = einkaufsPositionen().map((p) => {
+      const bestand = Number(e.bestand[p.key]) || 0;
+      const rest = Math.max(0, Math.round((p.menge - bestand) * 100) / 100);
+      const gedeckt = bestand > 0 && p.menge > 0 && rest <= 0;
+      const vorrat = istVorrat(p.name);
+      return {
+        ...p, bestand, rest, gedeckt, vorrat,
+        ausgeblendet: vorrat && !e.aktiviert[p.key],
+        anzeige: gedeckt ? 'vorrätig' : mengeText(bestand > 0 ? rest : p.menge, p.einheit, p.ohneMenge),
+        erledigt: Boolean(e.erledigt[p.key]) || gedeckt
+      };
     });
+    const extraPos = e.extra.map((x, i) => ({
+      key: `extra-${i}`, extra: i, name: x.text, anzeige: '', von: [],
+      bereich: x.bereich || 'Sonstiges', erledigt: Boolean(x.erledigt)
+    }));
+    return [...rezeptPos, ...extraPos];
   }
 
   function einkaufAlsText() {
-    const pos = einkaufsPositionen(); const zeilen = ['Einkaufsliste'];
-    const gruppen = gruppieren(pos);
-    gruppen.forEach(([bereich, items]) => {
-      const offen = items.filter((p) => !state.einkauf.erledigt[p.key]); if (!offen.length) return;
+    const zeilen = ['Einkaufsliste'];
+    gruppieren(allePositionen().filter((p) => !p.ausgeblendet)).forEach(([bereich, items]) => {
+      const offen = items.filter((p) => !p.erledigt); if (!offen.length) return;
       zeilen.push('', bereich.toUpperCase());
       offen.forEach((p) => zeilen.push(`- ${p.anzeige && p.anzeige !== 'nach Bedarf' ? p.anzeige + ' ' : ''}${p.name}`));
     });
-    const extra = state.einkauf.extra.filter((x) => !x.erledigt);
-    if (extra.length) { zeilen.push('', 'SONSTIGES'); extra.forEach((x) => zeilen.push(`- ${x.text}`)); }
     return zeilen.join('\n');
   }
 
@@ -514,21 +538,55 @@
     };
   }
 
+  let letzterBereich = 'Sonstiges';
+  let offeneOptionen = null; // Position, deren Optionen gerade aufgeklappt sind
+
+  function positionHtml(p) {
+    if (p.extra != null) return `
+      <li class="${p.erledigt ? 'done' : ''}"><div class="item">
+        <label class="item-main"><input type="checkbox" data-extra="${p.extra}" ${p.erledigt ? 'checked' : ''}>
+          <span class="txt">${esc(p.name)}<span class="from">manuell hinzugefügt</span></span></label>
+        <button class="icon-btn mini" data-delextra="${p.extra}" aria-label="Entfernen">${icon.x}</button>
+      </div></li>`;
+    const offen = offeneOptionen === p.key;
+    return `
+      <li class="${p.erledigt ? 'done' : ''}"><div class="item">
+        <label class="item-main"><input type="checkbox" data-key="${esc(p.key)}" ${p.erledigt ? 'checked' : ''} ${p.gedeckt ? 'disabled' : ''}>
+          <span class="txt">${esc(p.name)}<span class="from">${esc(p.von.join(', '))}</span></span></label>
+        <span class="qty"><span class="txt">${esc(p.anzeige)}</span>${p.bestand ? `<small>${esc(mengeText(p.menge, p.einheit))} benötigt · ${esc(mengeText(p.bestand, p.einheit))} da</small>` : ''}</span>
+        <button class="icon-btn mini ${offen ? 'on' : ''}" data-mehr="${esc(p.key)}" aria-label="Optionen für ${esc(p.name)}" aria-expanded="${offen}">${icon.more}</button>
+      </div>
+      ${offen ? `<div class="item-opts">
+        ${p.menge > 0 ? `<form class="bestand-form" data-bestand="${esc(p.key)}">
+          <label>Schon vorhanden <span class="bestand-eingabe"><input type="text" inputmode="decimal" value="${p.bestand ? esc(String(p.bestand).replace('.', ',')) : ''}" placeholder="0" aria-label="Vorhandene Menge"> ${esc(p.einheit)}</span></label>
+          <button class="btn small" type="submit">Abziehen</button>
+          ${p.bestand ? `<button class="btn ghost small" type="button" data-bestandweg="${esc(p.key)}">Bestand löschen</button>` : ''}
+        </form>` : ''}
+        <div class="btn-row" style="margin-top:.5rem">
+          ${p.vorrat ? `<button class="btn ghost small" type="button" data-deakt="${esc(p.key)}">Doch nicht kaufen</button>` : ''}
+          <button class="btn ghost small" type="button" data-vorrat="${esc(p.name)}">${p.vorrat ? 'Kein Vorratsartikel mehr' : 'Als Vorratsartikel merken'}</button>
+        </div>
+      </div>` : ''}
+    </li>`;
+  }
+
   function viewEinkauf() {
     setNav('einkauf');
     const e = state.einkauf;
     const plan = e.rezepte.map((x) => ({ ...x, r: rezeptById(x.id) })).filter((x) => x.r);
-    const pos = einkaufsPositionen();
-    const gruppen = gruppieren(pos);
-    const offen = pos.filter((p) => !e.erledigt[p.key]).length + e.extra.filter((x) => !x.erledigt).length;
+    const pos = allePositionen();
+    const sichtbar = pos.filter((p) => !p.ausgeblendet);
+    const vorratPos = pos.filter((p) => p.ausgeblendet).sort((a, b) => sortDe(a.name, b.name));
+    const gruppen = gruppieren(sichtbar);
+    const offen = sichtbar.filter((p) => !p.erledigt).length;
 
     app.innerHTML = `
       <div class="page-head">
-        <div><h1>Einkaufsliste</h1><p>${plan.length ? `${plan.length} Gerichte · ${offen} offene Positionen` : 'Noch keine Gerichte ausgewählt'}</p></div>
+        <div><h1>Einkaufsliste</h1><p>${plan.length || pos.length ? `${plan.length} Gerichte · ${offen} offene Positionen` : 'Noch keine Gerichte ausgewählt'}</p></div>
       </div>
       <div class="shop-layout">
         <section class="panel">
-          ${pos.length || e.extra.length ? `
+          ${pos.length ? `
           <div class="shop-actions">
             <button class="btn" id="teilen">${icon.share} Teilen</button>
             <button class="btn ghost" id="kopieren">Als Text kopieren</button>
@@ -537,31 +595,30 @@
           ${gruppen.map(([b, items]) => `
             <div class="shop-section">
               <h3>${esc(b)}</h3>
-              <ul class="check-list">${items.map((p) => `
-                <li class="${e.erledigt[p.key] ? 'done' : ''}"><label>
-                  <input type="checkbox" data-key="${esc(p.key)}" ${e.erledigt[p.key] ? 'checked' : ''}>
-                  <span class="txt">${esc(p.name)}<span class="from">${esc(p.von.join(', '))}</span></span>
-                  <span class="qty txt">${esc(p.anzeige)}</span>
-                </label></li>`).join('')}
+              <ul class="check-list">${items.map(positionHtml).join('')}
               </ul>
             </div>`).join('')}
-          ${e.extra.length ? `
-            <div class="shop-section"><h3>Zusätzlich</h3>
-              <ul class="check-list">${e.extra.map((x, i) => `
-                <li class="${x.erledigt ? 'done' : ''}"><label>
-                  <input type="checkbox" data-extra="${i}" ${x.erledigt ? 'checked' : ''}>
-                  <span class="txt">${esc(x.text)}</span>
-                  <button class="icon-btn" data-delextra="${i}" aria-label="Entfernen" style="margin-left:auto;width:30px;height:30px">${icon.x}</button>
-                </label></li>`).join('')}
-              </ul></div>` : ''}
+          ${vorratPos.length ? `
+            <div class="shop-section vorrat">
+              <h3>Vorrat – nur bei Bedarf</h3>
+              <ul class="check-list">${vorratPos.map((p) => `
+                <li><div class="item">
+                  <span class="item-main"><span class="txt">${esc(p.name)}<span class="from">${esc(p.von.join(', '))}</span></span></span>
+                  <button class="btn ghost small" data-akt="${esc(p.key)}">${icon.plus} Auf die Liste</button>
+                </div></li>`).join('')}
+              </ul>
+            </div>` : ''}
           ` : `<div class="empty" style="padding:1.5rem 0"><h2>Die Liste ist leer</h2><p>Wähle in der <a href="#/">Rezeptübersicht</a> Gerichte über das Einkaufswagen-Symbol aus.</p></div>`}
           <form class="add-extra" id="extraForm">
             <input type="text" id="extraText" placeholder="Weiteres hinzufügen, z. B. Spülmittel" aria-label="Weiteren Artikel hinzufügen">
-            <button class="btn ghost" type="submit">${icon.plus}</button>
+            <select id="extraBereich" aria-label="Bereich im Supermarkt">
+              ${BEREICHE.map((b) => `<option ${b === letzterBereich ? 'selected' : ''}>${esc(b)}</option>`).join('')}
+            </select>
+            <button class="btn ghost" type="submit" aria-label="Hinzufügen">${icon.plus}</button>
           </form>
         </section>
         <aside class="panel side">
-          <h2>Wochenplan</h2>
+          <h2>Geplante Gerichte</h2>
           ${plan.length ? `<ul class="plan-list">${plan.map((x) => `
             <li>
               <a href="#/rezept/${encodeURIComponent(x.id)}">${esc(x.r.titel)}</a>
@@ -572,7 +629,10 @@
               </span>
               <button class="icon-btn" data-raus="${esc(x.id)}" aria-label="Aus dem Wochenplan entfernen" style="width:30px;height:30px">${icon.x}</button>
             </li>`).join('')}</ul>` : '<p class="note">Gerichte, die du auswählst, erscheinen hier. Die Mengen werden automatisch zusammengerechnet.</p>'}
-          <div class="btn-row"><a class="btn ghost small" href="#/">${icon.plus} Gericht auswählen</a></div>
+          <div class="btn-row">
+            <a class="btn ghost small" href="#/">${icon.plus} Gericht auswählen</a>
+            ${plan.length ? `<button class="btn small" id="alsWoche">${icon.check} Als Wochenplan übernehmen</button>` : ''}
+          </div>
         </aside>
       </div>`;
 
@@ -581,7 +641,38 @@
     app.querySelectorAll('[data-delextra]').forEach((b) => b.onclick = (ev) => { ev.preventDefault(); e.extra.splice(Number(b.dataset.delextra), 1); einkaufSpeichern(); viewEinkauf(); });
     app.querySelectorAll('[data-pm]').forEach((b) => b.onclick = () => { const x = imEinkauf(b.dataset.pm); x.portionen = Math.max(1, x.portionen + Number(b.dataset.d)); einkaufSpeichern(); viewEinkauf(); });
     app.querySelectorAll('[data-raus]').forEach((b) => b.onclick = () => { e.rezepte = e.rezepte.filter((x) => x.id !== b.dataset.raus); einkaufSpeichern(); viewEinkauf(); });
-    $('#extraForm').onsubmit = (ev) => { ev.preventDefault(); const t = $('#extraText').value.trim(); if (!t) return; e.extra.push({ text: t, erledigt: false }); einkaufSpeichern(); viewEinkauf(); $('#extraText').focus(); };
+    const alsWoche = $('#alsWoche'); if (alsWoche) alsWoche.onclick = async () => {
+      if (state.woche.rezepte.length && !(await bestaetigen('Wochenplan ersetzen?', 'Der bisherige Wochenplan wird durch die geplanten Gerichte ersetzt. Die Einkaufsliste bleibt unverändert.', 'Übernehmen'))) return;
+      state.woche = { rezepte: e.rezepte.map((x) => ({ id: x.id, portionen: x.portionen })), seit: new Date().toISOString() };
+      store.set(K.woche, state.woche);
+      toast('Wochenplan übernommen – du kannst jetzt die nächste Liste planen');
+    };
+    // Optionen je Position: Bestand und Vorrat
+    app.querySelectorAll('[data-mehr]').forEach((b) => b.onclick = () => { offeneOptionen = offeneOptionen === b.dataset.mehr ? null : b.dataset.mehr; viewEinkauf(); const f = $('.item-opts input'); if (f) f.focus(); });
+    app.querySelectorAll('[data-bestand]').forEach((f) => f.onsubmit = (ev) => {
+      ev.preventDefault();
+      const wert = parseMenge(f.querySelector('input').value);
+      if (wert && wert > 0) e.bestand[f.dataset.bestand] = wert; else delete e.bestand[f.dataset.bestand];
+      offeneOptionen = null; einkaufSpeichern(); viewEinkauf();
+    });
+    app.querySelectorAll('[data-bestandweg]').forEach((b) => b.onclick = () => { delete e.bestand[b.dataset.bestandweg]; offeneOptionen = null; einkaufSpeichern(); viewEinkauf(); });
+    app.querySelectorAll('[data-akt]').forEach((b) => b.onclick = () => { e.aktiviert[b.dataset.akt] = true; einkaufSpeichern(); viewEinkauf(); });
+    app.querySelectorAll('[data-deakt]').forEach((b) => b.onclick = () => { delete e.aktiviert[b.dataset.deakt]; offeneOptionen = null; einkaufSpeichern(); viewEinkauf(); });
+    app.querySelectorAll('[data-vorrat]').forEach((b) => b.onclick = async () => {
+      const name = b.dataset.vorrat; const war = istVorrat(name);
+      const ok = await aendern((d) => {
+        d.vorrat = war ? d.vorrat.filter((v) => v.toLowerCase() !== name.toLowerCase()) : [...d.vorrat, name];
+      }, `${war ? 'Vorratsartikel entfernt' : 'Vorratsartikel'}: ${name}`);
+      if (ok) { offeneOptionen = null; viewEinkauf(); }
+    });
+
+    $('#extraForm').onsubmit = (ev) => {
+      ev.preventDefault();
+      const t = $('#extraText').value.trim(); if (!t) return;
+      letzterBereich = $('#extraBereich').value;
+      e.extra.push({ text: t, bereich: letzterBereich, erledigt: false });
+      einkaufSpeichern(); viewEinkauf(); $('#extraText').focus();
+    };
 
     const kopieren = async () => {
       const text = einkaufAlsText();
@@ -600,7 +691,38 @@
     const kop = $('#kopieren'); if (kop) kop.onclick = kopieren;
     const leer = $('#leeren'); if (leer) leer.onclick = async () => {
       if (!(await bestaetigen('Einkaufsliste leeren?', 'Alle ausgewählten Gerichte und zusätzlichen Artikel werden entfernt.', 'Leeren'))) return;
-      state.einkauf = { rezepte: [], extra: [], erledigt: {} }; einkaufSpeichern(); viewEinkauf();
+      state.einkauf = { rezepte: [], extra: [], erledigt: {}, bestand: {}, aktiviert: {} }; einkaufSpeichern(); viewEinkauf();
+    };
+  }
+
+  function viewWoche() {
+    setNav('woche');
+    const w = state.woche;
+    const liste = w.rezepte.map((x) => ({ ...x, r: rezeptById(x.id) })).filter((x) => x.r);
+    const seit = w.seit ? new Date(w.seit).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+
+    app.innerHTML = `
+      <div class="page-head">
+        <div><h1>Wochenplan</h1><p>${liste.length ? `${liste.length} Gerichte · übernommen am ${esc(seit)}` : 'Noch kein Wochenplan festgelegt'}</p></div>
+        ${liste.length ? '<button class="btn ghost" id="wocheLeeren">Wochenplan leeren</button>' : ''}
+      </div>
+      ${liste.length ? `
+      <section class="panel" style="max-width:720px">
+        <ul class="plan-list">${liste.map((x) => `
+          <li>
+            <a href="#/rezept/${encodeURIComponent(x.id)}">${esc(x.r.titel)}<span class="from">${esc(x.r.kategorie)} · ${x.portionen} Portionen</span></a>
+            <button class="icon-btn" data-wraus="${esc(x.id)}" aria-label="Aus dem Wochenplan entfernen" style="width:30px;height:30px">${icon.x}</button>
+          </li>`).join('')}
+        </ul>
+      </section>` : `
+      <div class="empty"><h2>Der Wochenplan ist leer</h2><p>Plane Gerichte auf der <a href="#/einkauf">Einkaufsliste</a> und tippe dort auf „Als Wochenplan übernehmen“.</p></div>`}`;
+
+    app.querySelectorAll('[data-wraus]').forEach((b) => b.onclick = () => {
+      w.rezepte = w.rezepte.filter((x) => x.id !== b.dataset.wraus); store.set(K.woche, w); viewWoche();
+    });
+    const leer = $('#wocheLeeren'); if (leer) leer.onclick = async () => {
+      if (!(await bestaetigen('Wochenplan leeren?', 'Alle Gerichte werden aus dem Wochenplan entfernt. Die Rezepte selbst bleiben erhalten.', 'Leeren'))) return;
+      state.woche = { rezepte: [], seit: null }; store.set(K.woche, state.woche); viewWoche();
     };
   }
 
@@ -647,6 +769,16 @@
           </div>
         </section>
         <section class="panel">
+          <h2>Vorratsartikel</h2>
+          <p class="help">Diese Zutaten erscheinen auf der Einkaufsliste nur im Abschnitt „Vorrat – nur bei Bedarf“ und werden erst nach Antippen eingekauft. Die Liste wird mit den Rezepten synchronisiert.</p>
+          <div class="chips wrap">${(state.data.vorrat || []).slice().sort(sortDe).map((v) => `<button class="chip tag on" data-vorratweg="${esc(v)}" aria-label="${esc(v)} entfernen">${esc(v)} ✕</button>`).join('') || '<span class="help">Noch keine Vorratsartikel festgelegt.</span>'}</div>
+          <form class="add-extra" id="vorratForm">
+            <input type="text" id="vorratText" placeholder="z. B. Salz" aria-label="Vorratsartikel hinzufügen" style="flex:1 1 200px">
+            <button class="btn ghost" type="submit">${icon.plus} Hinzufügen</button>
+          </form>
+          <p class="help">Der Name muss genau so geschrieben sein wie in den Rezepten.</p>
+        </section>
+        <section class="panel">
           <h2>Datensicherung</h2>
           <p class="help">Exportiere alle Rezepte als <code>rezepte.json</code> – z. B. als Backup oder um sie in VS Code zu bearbeiten. Beim Import wird die aktuelle Sammlung ersetzt.</p>
           <div class="btn-row">
@@ -673,6 +805,15 @@
       } catch (err) { toast(err.message, 5000); }
     };
     const tr = $('#trennen'); if (tr) tr.onclick = () => { state.gh.token = ''; store.set(K.gh, state.gh); toast('Token von diesem Gerät entfernt'); viewEinstellungen(); };
+    app.querySelectorAll('[data-vorratweg]').forEach((b) => b.onclick = async () => {
+      const name = b.dataset.vorratweg;
+      if (await aendern((d) => { d.vorrat = d.vorrat.filter((v) => v !== name); }, `Vorratsartikel entfernt: ${name}`)) viewEinstellungen();
+    });
+    $('#vorratForm').onsubmit = async (ev) => {
+      ev.preventDefault(); const name = $('#vorratText').value.trim(); if (!name) return;
+      if (istVorrat(name)) { toast('Ist bereits ein Vorratsartikel'); return; }
+      if (await aendern((d) => { d.vorrat = [...d.vorrat, name]; }, `Vorratsartikel: ${name}`)) viewEinstellungen();
+    };
     $('#export').onclick = () => {
       const blob = new Blob([JSON.stringify(state.data, null, 2) + '\n'], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'rezepte.json';
@@ -697,6 +838,7 @@
     if (seite === 'rezept') viewRezept(id);
     else if (seite === 'neu') viewEditor();
     else if (seite === 'bearbeiten') viewEditor(id);
+    else if (seite === 'woche') viewWoche();
     else if (seite === 'einkauf') viewEinkauf();
     else if (seite === 'einstellungen') viewEinstellungen();
     else viewListe();
