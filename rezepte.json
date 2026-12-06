@@ -7,7 +7,8 @@
     "Salate",
     "Frühstück",
     "Desserts",
-    "Backen"
+    "Backen",
+    "Nudeln und Pasta"
   ],
   "rezepte": [
     {
@@ -262,7 +263,7 @@
     {
       "id": "one-pot-orzo",
       "titel": "One Pot Orzo",
-      "kategorie": "Hauptgerichte",
+      "kategorie": "Nudeln und Pasta",
       "tags": [
         "vegetarisch",
         "schnell",
