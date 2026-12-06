@@ -312,3 +312,12 @@ textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
 a.chip { text-decoration: none; }
 .plan-list li .from { display: block; font-size: .8rem; color: var(--faint); font-weight: 400; }
 [hidden] { display: none !important; }
+
+/* ----- Kategorien verwalten ----- */
+.kat-list { list-style: none; padding: 0; margin: .75rem 0 0; display: grid; gap: .4rem; }
+.kat-list li { display: flex; align-items: center; gap: .35rem; }
+.kat-feld { flex: 1 1 auto; min-width: 0; display: grid; gap: .1rem; }
+.kat-feld input { width: 100%; }
+.kat-n { font-size: .75rem; color: var(--faint); padding-left: .2rem; }
+.kat-list .icon-btn { font-size: 1rem; line-height: 1; }
+.kat-list .icon-btn:disabled { opacity: .3; cursor: not-allowed; }

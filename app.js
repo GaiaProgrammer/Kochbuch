@@ -1051,6 +1051,23 @@ Rezepte:
           </div>
         </section>
         <section class="panel">
+          <h2>Kategorien</h2>
+          <p class="help">Reihenfolge ändern, umbenennen oder leere Kategorien löschen. Die Reihenfolge gilt auch für die Rezeptübersicht. Benennst du eine Kategorie wie eine bestehende um, werden beide zusammengeführt.</p>
+          <ul class="kat-list">${state.data.kategorien.map((k, i, a) => { const n = state.data.rezepte.filter((r) => r.kategorie === k).length; return `
+            <li>
+              <div class="kat-feld"><input type="text" value="${esc(k)}" data-katname="${esc(k)}" aria-label="Kategorie ${esc(k)} umbenennen">
+              <span class="kat-n">${n} ${n === 1 ? 'Rezept' : 'Rezepte'}</span></div>
+              <button class="icon-btn" data-katmove="${i}" data-dir="-1" ${i === 0 ? 'disabled' : ''} aria-label="Nach oben">↑</button>
+              <button class="icon-btn" data-katmove="${i}" data-dir="1" ${i === a.length - 1 ? 'disabled' : ''} aria-label="Nach unten">↓</button>
+              <button class="icon-btn" data-katweg="${esc(k)}" ${n ? `disabled title="Nur leere Kategorien können gelöscht werden"` : ''} aria-label="Kategorie ${esc(k)} löschen">${icon.trash}</button>
+            </li>`; }).join('')}</ul>
+          <p class="help">Löschen geht nur bei leeren Kategorien – verschiebe die Rezepte vorher (im Rezept auf Bearbeiten) oder führe die Kategorie per Umbenennen mit einer anderen zusammen.</p>
+          <form class="add-extra" id="katForm">
+            <input type="text" id="katText" placeholder="z. B. Grillen" aria-label="Neue Kategorie" style="flex:1 1 200px">
+            <button class="btn ghost" type="submit">${icon.plus} Hinzufügen</button>
+          </form>
+        </section>
+        <section class="panel">
           <h2>Vorratsartikel</h2>
           <p class="help">Diese Zutaten erscheinen auf der Einkaufsliste nur im Abschnitt „Vorrat – nur bei Bedarf“ und werden erst nach Antippen eingekauft. Die Liste wird mit den Rezepten synchronisiert.</p>
           <div class="chips wrap">${(state.data.vorrat || []).slice().sort(sortDe).map((v) => `<button class="chip tag on" data-vorratweg="${esc(v)}" aria-label="${esc(v)} entfernen">${esc(v)} ✕</button>`).join('') || '<span class="help">Noch keine Vorratsartikel festgelegt.</span>'}</div>
@@ -1087,6 +1104,38 @@ Rezepte:
       } catch (err) { toast(err.message, 5000); }
     };
     const tr = $('#trennen'); if (tr) tr.onclick = () => { state.gh.token = ''; store.set(K.gh, state.gh); toast('Token von diesem Gerät entfernt'); viewEinstellungen(); };
+    // Kategorien verwalten
+    const katNeuLaden = () => { state.filter.kategorie = 'alle'; viewEinstellungen(); };
+    app.querySelectorAll('[data-katmove]').forEach((b) => b.onclick = async () => {
+      const i = Number(b.dataset.katmove);
+      const name = state.data.kategorien[i];
+      if (await aendern((d) => { const a = d.kategorien; const von = a.indexOf(name); const nach = von + Number(b.dataset.dir); if (von < 0 || nach < 0 || nach >= a.length) return; [a[von], a[nach]] = [a[nach], a[von]]; }, `Kategorie verschoben: ${name}`)) viewEinstellungen();
+    });
+    app.querySelectorAll('[data-katname]').forEach((inp) => {
+      inp.onkeydown = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); inp.blur(); } if (ev.key === 'Escape') { inp.value = inp.dataset.katname; inp.blur(); } };
+      inp.onchange = async () => {
+        const alt = inp.dataset.katname, neu = inp.value.trim();
+        if (!neu || neu === alt) { inp.value = alt; return; }
+        const vorhanden = state.data.kategorien.includes(neu);
+        if (vorhanden && !(await bestaetigen('Kategorien zusammenführen?', `„${neu}“ gibt es schon. Alle Rezepte aus „${alt}“ werden nach „${neu}“ verschoben und „${alt}“ entfernt.`, 'Zusammenführen'))) { inp.value = alt; return; }
+        const ok = await aendern((d) => {
+          d.rezepte.forEach((r) => { if (r.kategorie === alt) r.kategorie = neu; });
+          d.kategorien = d.kategorien.includes(neu) ? d.kategorien.filter((k) => k !== alt) : d.kategorien.map((k) => (k === alt ? neu : k));
+        }, vorhanden ? `Kategorie zusammengeführt: ${alt} → ${neu}` : `Kategorie umbenannt: ${alt} → ${neu}`);
+        if (ok) { toast(vorhanden ? 'Kategorien zusammengeführt' : 'Kategorie umbenannt'); katNeuLaden(); } else inp.value = alt;
+      };
+    });
+    app.querySelectorAll('[data-katweg]').forEach((b) => b.onclick = async () => {
+      const name = b.dataset.katweg;
+      if (state.data.rezepte.some((r) => r.kategorie === name)) { toast('Die Kategorie enthält noch Rezepte'); return; }
+      if (!(await bestaetigen('Kategorie löschen?', `„${name}“ wird entfernt.`))) return;
+      if (await aendern((d) => { if (d.rezepte.some((r) => r.kategorie === name)) return; d.kategorien = d.kategorien.filter((k) => k !== name); }, `Kategorie gelöscht: ${name}`)) { toast('Kategorie gelöscht'); katNeuLaden(); }
+    });
+    $('#katForm').onsubmit = async (ev) => {
+      ev.preventDefault(); const name = $('#katText').value.trim(); if (!name) return;
+      if (state.data.kategorien.some((k) => k.toLowerCase() === name.toLowerCase())) { toast('Diese Kategorie gibt es schon'); return; }
+      if (await aendern((d) => { d.kategorien.push(name); }, `Kategorie: ${name}`)) { toast('Kategorie hinzugefügt'); viewEinstellungen(); }
+    };
     app.querySelectorAll('[data-vorratweg]').forEach((b) => b.onclick = async () => {
       const name = b.dataset.vorratweg;
       if (await aendern((d) => { d.vorrat = d.vorrat.filter((v) => v !== name); }, `Vorratsartikel entfernt: ${name}`)) viewEinstellungen();
