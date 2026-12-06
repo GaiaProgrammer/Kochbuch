@@ -88,57 +88,6 @@
       "quelle": ""
     },
     {
-      "id": "overnight-oats",
-      "titel": "Overnight Oats",
-      "kategorie": "Frühstück",
-      "tags": [
-        "vegetarisch",
-        "schnell",
-        "Meal Prep"
-      ],
-      "portionen": 2,
-      "zeit": 5,
-      "zutaten": [
-        {
-          "menge": 100,
-          "einheit": "g",
-          "name": "Haferflocken",
-          "bereich": "Trockenware"
-        },
-        {
-          "menge": 250,
-          "einheit": "ml",
-          "name": "Milch",
-          "bereich": "Kühlregal"
-        },
-        {
-          "menge": 150,
-          "einheit": "g",
-          "name": "Naturjoghurt",
-          "bereich": "Kühlregal"
-        },
-        {
-          "menge": 150,
-          "einheit": "g",
-          "name": "Beeren",
-          "bereich": "Obst & Gemüse"
-        },
-        {
-          "menge": 1,
-          "einheit": "EL",
-          "name": "Honig",
-          "bereich": "Vorrat"
-        }
-      ],
-      "zubereitung": [
-        "Haferflocken, Milch und Joghurt in zwei Gläsern verrühren.",
-        "Über Nacht im Kühlschrank quellen lassen.",
-        "Morgens mit Beeren und Honig toppen."
-      ],
-      "notizen": "",
-      "quelle": ""
-    },
-    {
       "id": "pasta-mit-pilzen-und-fruehlingszwiebeln",
       "titel": "Pasta mit Pilzen und Frühlingszwiebeln",
       "kategorie": "Hauptgerichte",
