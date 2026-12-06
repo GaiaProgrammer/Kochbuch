@@ -334,6 +334,106 @@
       ],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "one-pot-orzo",
+      "titel": "One Pot Orzo",
+      "kategorie": "Hauptgerichte",
+      "tags": [
+        "vegetarisch",
+        "schnell",
+        "Pasta"
+      ],
+      "portionen": 4,
+      "zeit": 25,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "kleine Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Knoblauchzehen",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "rote Chilischote",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Basilikum",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "große Fleischtomate",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 125,
+          "einheit": "g",
+          "name": "Kirschtomaten",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "gelbe Paprika",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Kritharaki",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 400,
+          "einheit": "ml",
+          "name": "Gemüsebrühe",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Parmesan",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "bereich": "Vorrat"
+        }
+      ],
+      "zubereitung": [
+        "1. Zwiebel und Knoblauch schälen und in feine Würfel schneiden. Die Chilischote in feine Scheiben schneiden. Den Basilikum waschen und in Streifen schneiden. Fleischtomate in Würfel schneiden, Kirschtomaten halbieren. Paprika waschen, entkernen und würfeln.",
+        "2. 1 EL Öl in einer Pfanne erhitzen. Die Zwiebelwürfel hinzugeben und glasig dünsten, Knoblauch und Chili kurz mit anbraten. Fleischtomate, Paprika und die Hälfte der Kirschtomaten zufügen und mitbraten, bis sie leicht zerfallen.",
+        "3. Nudeln mit 400 ml Gemüsebrühe mit in die Pfanne geben. Aufkochen lassen und 8 Minuten bei mittlerer Hitze köcheln lassen.",
+        "4. Die Hälfte des Parmesans unterrühren und mit Salz und Pfeffer abschmecken. Mit den restlichen Tomaten, dem Basilikum und dem geriebenen Parmesan garnieren und 1 EL Olivenöl darüber träufeln."
+      ],
+      "notizen": "",
+      "quelle": "https://www.rewe.de/rezepte/one-pot-orzo/"
     }
   ],
   "vorrat": [
