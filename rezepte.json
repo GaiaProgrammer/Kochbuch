@@ -6,13 +6,13 @@
     "Salate",
     "Desserts",
     "Backen",
-    "Nudeln und Pasta"
+    "Nudeln & Pasta"
   ],
   "rezepte": [
     {
       "id": "pasta-mit-pilzen-und-fruehlingszwiebeln",
       "titel": "Pasta mit Pilzen und Frühlingszwiebeln",
-      "kategorie": "Nudeln und Pasta",
+      "kategorie": "Nudeln & Pasta",
       "tags": [
         "vegan",
         "schnell",
@@ -70,7 +70,7 @@
     {
       "id": "one-pot-orzo",
       "titel": "One Pot Orzo",
-      "kategorie": "Nudeln und Pasta",
+      "kategorie": "Nudeln & Pasta",
       "tags": [
         "vegetarisch",
         "schnell",
