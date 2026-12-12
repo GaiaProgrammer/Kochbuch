@@ -1,12 +1,7 @@
 {
   "version": 1,
   "einkauf": {
-    "rezepte": [
-      {
-        "id": "one-pot-orzo",
-        "portionen": 4
-      }
-    ],
+    "rezepte": [],
     "extra": [],
     "erledigt": {
       "basilikum|g": true
