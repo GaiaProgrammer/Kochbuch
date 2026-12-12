@@ -3,32 +3,7 @@
   "kategorien": [
     "Hauptgericht"
   ],
-  "rezepte": [
-    {
-      "id": "toefften",
-      "titel": "Töfften",
-      "kategorie": "Hauptgericht",
-      "tags": [
-        "Vegan",
-        "schnell"
-      ],
-      "portionen": 2,
-      "zeit": 30,
-      "zutaten": [
-        {
-          "menge": 500,
-          "einheit": "g",
-          "name": "Kartoffeln",
-          "bereich": "Obst & Gemüse"
-        }
-      ],
-      "zubereitung": [
-        "Man kocht sie, stampft sie, tut sie in die Suppe"
-      ],
-      "notizen": "",
-      "quelle": ""
-    }
-  ],
+  "rezepte": [],
   "vorrat": [
     "Sonnenblumenöl",
     "Pfeffer",
