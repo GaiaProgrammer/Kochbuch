@@ -10,12 +10,7 @@
     "aktiviert": {}
   },
   "woche": {
-    "rezepte": [
-      {
-        "id": "one-pot-orzo",
-        "portionen": 4
-      }
-    ],
-    "seit": "2026-12-07T13:24:05.076Z"
+    "rezepte": [],
+    "seit": null
   }
 }
