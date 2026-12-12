@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "einkauf": {
+    "rezepte": [
+      {
+        "id": "one-pot-orzo",
+        "portionen": 4
+      }
+    ],
+    "extra": [],
+    "erledigt": {
+      "basilikum|g": true
+    },
+    "bestand": {},
+    "aktiviert": {}
+  },
+  "woche": {
+    "rezepte": [
+      {
+        "id": "one-pot-orzo",
+        "portionen": 4
+      }
+    ],
+    "seit": "2026-12-07T13:24:05.076Z"
+  }
+}
