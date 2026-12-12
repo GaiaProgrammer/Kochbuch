@@ -22,7 +22,7 @@
     }
   };
 
-  const K = { daten: 'kb.daten', lokal: 'kb.lokalGeaendert', gh: 'kb.github', einkauf: 'kb.einkauf', woche: 'kb.woche' };
+  const K = { daten: 'kb.daten', lokal: 'kb.lokalGeaendert', gh: 'kb.github', einkauf: 'kb.einkauf', woche: 'kb.woche', planQueue: 'kb.planQueue', planSha: 'kb.planSha' };
   const BEREICHE = ['Obst & Gemüse', 'Kühlregal', 'Fleisch & Fisch', 'Brot & Backwaren', 'Trockenware', 'Konserven', 'Gewürze', 'Vorrat', 'Tiefkühl', 'Getränke', 'Drogerie', 'Sonstiges'];
   const EINHEITEN = ['g', 'kg', 'ml', 'l', 'Stk', 'EL', 'TL', 'Prise', 'Bund', 'Dose', 'Pck', 'Becher', 'Zehe', 'Scheibe'];
 
@@ -33,6 +33,7 @@
     filter: { kategorie: 'alle', tags: new Set(), suche: '' },
     einkauf: { rezepte: [], extra: [], erledigt: {}, bestand: {}, aktiviert: {}, ...store.get(K.einkauf, {}) },
     woche: store.get(K.woche, { rezepte: [], seit: null }),
+    planSha: store.get(K.planSha, null),
     gh: store.get(K.gh, { owner: '', repo: '', branch: 'main', pfad: 'rezepte.json', token: '' }),
     lokalGeaendert: store.get(K.lokal, false),
     busy: false
@@ -339,14 +340,139 @@
     } else { bar.hidden = true; }
   }
 
-  // ---------- Einkaufsliste (lokal) ----------
-  const einkaufSpeichern = () => { store.set(K.einkauf, state.einkauf); badge(); };
+  // ---------- Gemeinsame Planung: Wochenplan, Einkaufsliste, Bestand ----------
+  // Lokal sofort ändern, dann im Hintergrund in planung.json (eigener Branch „planung“) speichern.
+  // Jede Änderung ist eine kleine „Operation“, die auf den neuesten Stand von GitHub angewendet wird –
+  // so überschreiben sich zwei Geräte nicht gegenseitig.
+  const PLAN_BRANCH = 'planung', PLAN_PFAD = 'planung.json';
+  const neueId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const objekt = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
+  function planNormalisieren(p) {
+    p = objekt(p);
+    const e = objekt(p.einkauf), w = objekt(p.woche);
+    return {
+      version: 1,
+      einkauf: {
+        rezepte: Array.isArray(e.rezepte) ? e.rezepte.filter((x) => x && x.id) : [],
+        extra: (Array.isArray(e.extra) ? e.extra : []).filter(Boolean).map((x) => ({ ...x, id: x.id || neueId() })),
+        erledigt: objekt(e.erledigt), bestand: objekt(e.bestand), aktiviert: objekt(e.aktiviert)
+      },
+      woche: { rezepte: Array.isArray(w.rezepte) ? w.rezepte.filter((x) => x && x.id) : [], seit: w.seit || null }
+    };
+  }
+  function planAnwenden(p, op) {
+    const e = p.einkauf, w = p.woche;
+    const setzen = (obj, key, wert) => { if (wert == null || wert === false) delete obj[key]; else obj[key] = wert; };
+    switch (op.typ) {
+      case 'rezeptRein': { const x = e.rezepte.find((r) => r.id === op.id); if (x) x.portionen = op.portionen; else e.rezepte.push({ id: op.id, portionen: op.portionen }); break; }
+      case 'rezeptRaus': e.rezepte = e.rezepte.filter((r) => r.id !== op.id); break;
+      case 'portionen': { const x = e.rezepte.find((r) => r.id === op.id); if (x) x.portionen = op.portionen; break; }
+      case 'erledigt': setzen(e.erledigt, op.key, op.wert ? true : null); break;
+      case 'extraNeu': if (!e.extra.some((x) => x.id === op.item.id)) e.extra.push(op.item); break;
+      case 'extraErledigt': { const x = e.extra.find((i) => i.id === op.id); if (x) x.erledigt = op.wert; break; }
+      case 'extraWeg': e.extra = e.extra.filter((x) => x.id !== op.id); break;
+      case 'bestand': setzen(e.bestand, op.key, op.wert); break;
+      case 'aktiviert': setzen(e.aktiviert, op.key, op.wert ? true : null); break;
+      case 'einkaufLeeren': p.einkauf = planNormalisieren({}).einkauf; break;
+      case 'wocheSetzen': p.woche = { rezepte: op.rezepte, seit: op.seit }; break;
+      case 'wocheRaus': w.rezepte = w.rezepte.filter((x) => x.id !== op.id); break;
+      case 'wocheLeeren': p.woche = { rezepte: [], seit: null }; break;
+      default: break; // z. B. 'init'
+    }
+    return p;
+  }
+  const planLokalSpeichern = () => { store.set(K.einkauf, state.einkauf); store.set(K.woche, state.woche); badge(); };
+  const planQueue = store.get(K.planQueue, []);
+  // Eine Änderung an Wochenplan, Einkaufsliste oder Bestand
+  function planAendern(op) {
+    const p = planAnwenden({ einkauf: state.einkauf, woche: state.woche }, op);
+    state.einkauf = p.einkauf; state.woche = p.woche;
+    planLokalSpeichern();
+    if (ghBereit()) { planQueue.push(op); store.set(K.planQueue, planQueue); planSync(); }
+  }
+
+  const ghApi = (pfad) => `https://api.github.com/repos/${encodeURIComponent(state.gh.owner)}/${encodeURIComponent(state.gh.repo)}${pfad}`;
+  async function planBranchSicherstellen() {
+    const b = await fetch(ghApi(`/branches/${PLAN_BRANCH}`), { headers: ghHeaders(), cache: 'no-store' });
+    if (b.ok) return;
+    if (b.status !== 404) throw new Error(ghFehler(b.status));
+    const basis = await fetch(ghApi(`/git/ref/heads/${encodeURIComponent(state.gh.branch)}`), { headers: ghHeaders(), cache: 'no-store' });
+    if (!basis.ok) throw new Error(ghFehler(basis.status));
+    const { object } = await basis.json();
+    const neu = await fetch(ghApi('/git/refs'), { method: 'POST', headers: { ...ghHeaders(), 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: `refs/heads/${PLAN_BRANCH}`, sha: object.sha }) });
+    if (!neu.ok && neu.status !== 422) throw new Error(ghFehler(neu.status)); // 422 = existiert inzwischen
+  }
+  async function planLesen() {
+    const res = await fetch(`${ghApi(`/contents/${PLAN_PFAD}`)}?ref=${PLAN_BRANCH}&t=${Date.now()}`, { headers: ghHeaders(), cache: 'no-store' });
+    if (res.status === 404) { await planBranchSicherstellen(); return { plan: null, sha: null }; }
+    if (!res.ok) throw new Error(ghFehler(res.status));
+    const json = await res.json();
+    return { plan: JSON.parse(b64decode(json.content)), sha: json.sha };
+  }
+  async function planSchreiben(plan, sha) {
+    const body = { message: 'Planung aktualisiert', content: b64encode(JSON.stringify(plan, null, 2) + '\n'), branch: PLAN_BRANCH };
+    if (sha) body.sha = sha;
+    const res = await fetch(ghApi(`/contents/${PLAN_PFAD}`), { method: 'PUT', headers: { ...ghHeaders(), 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!res.ok) { const e = new Error(ghFehler(res.status)); e.status = res.status; throw e; }
+    return (await res.json()).content.sha;
+  }
+  // Stand von GitHub übernehmen (noch nicht gespeicherte eigene Änderungen bleiben erhalten)
+  function planUebernehmen(remote, sha) {
+    const vorher = JSON.stringify([state.einkauf, state.woche]);
+    const p = planNormalisieren(remote); planQueue.forEach((op) => planAnwenden(p, op));
+    state.einkauf = p.einkauf; state.woche = p.woche; state.planSha = sha; store.set(K.planSha, sha);
+    planLokalSpeichern();
+    if (JSON.stringify([state.einkauf, state.woche]) !== vorher) planNeuZeichnen();
+  }
+  function planNeuZeichnen() {
+    const h = location.hash, aktiv = document.activeElement;
+    const tipptGerade = aktiv && app.contains(aktiv) && /INPUT|TEXTAREA/.test(aktiv.tagName) && aktiv.type !== 'checkbox' && aktiv.value.trim();
+    if (tipptGerade) { setTimeout(planNeuZeichnen, 5000); return; } // nicht beim Tippen stören, später nachholen
+    const fokusId = aktiv && aktiv.id;
+    if (!$('#modal').hidden) return;
+    if (h.startsWith('#/einkauf')) viewEinkauf(); else if (h.startsWith('#/woche')) viewWoche();
+    if (fokusId && document.getElementById(fokusId)) document.getElementById(fokusId).focus({ preventScroll: true });
+  }
+  let planLaeuft = false, planFehlerGemeldet = false;
+  async function planSync() {
+    if (planLaeuft || !ghBereit()) return; planLaeuft = true;
+    try {
+      for (let versuch = 0; planQueue.length && versuch < 4; versuch++) {
+        const { plan, sha } = await planLesen();
+        // Gibt es noch keine planung.json, wird der Stand dieses Geräts der Ausgangspunkt
+        const p = planNormalisieren(plan || { einkauf: state.einkauf, woche: state.woche });
+        const ops = planQueue.slice(); ops.forEach((op) => planAnwenden(p, op));
+        try {
+          const neuSha = await planSchreiben(p, sha);
+          planQueue.splice(0, ops.length); store.set(K.planQueue, planQueue);
+          planUebernehmen(p, neuSha); planFehlerGemeldet = false; versuch = -1;
+        } catch (e) { if (e.status !== 409 && e.status !== 422) throw e; } // anderes Gerät war schneller → neu lesen
+      }
+    } catch (err) {
+      console.warn('Planung nicht synchronisiert', err);
+      if (!planFehlerGemeldet) { toast('Planung konnte nicht synchronisiert werden – neuer Versuch später'); planFehlerGemeldet = true; }
+    } finally { planLaeuft = false; }
+  }
+  // Neuesten Stand holen (beim Öffnen und regelmäßig auf Woche/Einkauf)
+  let planHolt = false;
+  async function planHolen() {
+    if (!ghBereit() || planLaeuft || planHolt) return;
+    if (planQueue.length) return planSync();
+    planHolt = true;
+    try {
+      const { plan, sha } = await planLesen();
+      if (planLaeuft || planQueue.length) return; // inzwischen selbst geändert → das Speichern übernimmt den Abgleich
+      if (!plan) { planQueue.push({ typ: 'init' }); store.set(K.planQueue, planQueue); planHolt = false; return planSync(); }
+      if (sha !== state.planSha) planUebernehmen(plan, sha);
+    } catch (err) { console.warn('Planung nicht geladen', err); }
+    finally { planHolt = false; }
+  }
+
   const imEinkauf = (id) => state.einkauf.rezepte.find((e) => e.id === id);
   function einkaufToggle(id) {
     const r = rezeptById(id); if (!r) return;
-    if (imEinkauf(id)) { state.einkauf.rezepte = state.einkauf.rezepte.filter((e) => e.id !== id); toast(`„${r.titel}“ von der Einkaufsliste entfernt`); }
-    else { state.einkauf.rezepte.push({ id, portionen: r.portionen }); toast(`„${r.titel}“ zur Einkaufsliste hinzugefügt`); }
-    einkaufSpeichern();
+    if (imEinkauf(id)) { planAendern({ typ: 'rezeptRaus', id }); toast(`„${r.titel}“ von der Einkaufsliste entfernt`); }
+    else { planAendern({ typ: 'rezeptRein', id, portionen: r.portionen }); toast(`„${r.titel}“ zur Einkaufsliste hinzugefügt`); }
   }
   function badge() {
     const b = $('#einkaufBadge'); const n = state.einkauf.rezepte.length + state.einkauf.extra.filter((x) => !x.erledigt).length;
@@ -396,8 +522,8 @@
         erledigt: Boolean(e.erledigt[p.key]) || gedeckt
       };
     });
-    const extraPos = e.extra.map((x, i) => ({
-      key: `extra-${i}`, extra: i, name: x.text, anzeige: '', von: [],
+    const extraPos = e.extra.map((x) => ({
+      key: `extra-${x.id}`, extra: x.id, name: x.text, anzeige: '', von: [],
       bereich: x.bereich || 'Sonstiges', erledigt: Boolean(x.erledigt)
     }));
     return [...rezeptPos, ...extraPos];
@@ -547,16 +673,16 @@
       $('#plus').onclick = () => { port++; syncPort(); render(); };
       $('#einkauf').onclick = () => {
         if (imEinkauf(id)) einkaufToggle(id);
-        else { state.einkauf.rezepte.push({ id, portionen: port }); einkaufSpeichern(); toast(`„${r.titel}“ für ${port} Portionen zur Einkaufsliste hinzugefügt`); }
+        else { planAendern({ typ: 'rezeptRein', id, portionen: port }); toast(`„${r.titel}“ für ${port} Portionen zur Einkaufsliste hinzugefügt`); }
         render();
       };
       $('#loeschen').onclick = async () => {
         if (!(await bestaetigen('Rezept löschen?', `„${r.titel}“ wird dauerhaft aus der Sammlung entfernt.`))) return;
         const ok = await aendern((d) => { d.rezepte = d.rezepte.filter((x) => x.id !== id); }, `Rezept gelöscht: ${r.titel}`);
-        if (ok) { state.einkauf.rezepte = state.einkauf.rezepte.filter((e) => e.id !== id); einkaufSpeichern(); location.hash = '#/'; }
+        if (ok) { if (imEinkauf(id)) planAendern({ typ: 'rezeptRaus', id }); if (state.woche.rezepte.some((x) => x.id === id)) planAendern({ typ: 'wocheRaus', id }); location.hash = '#/'; }
       };
     };
-    const syncPort = () => { const e = imEinkauf(id); if (e) { e.portionen = port; einkaufSpeichern(); } };
+    let portTimer; const syncPort = () => { if (!imEinkauf(id)) return; clearTimeout(portTimer); portTimer = setTimeout(() => planAendern({ typ: 'portionen', id, portionen: port }), 600); };
     render();
   }
 
@@ -784,15 +910,14 @@
         </aside>
       </div>`;
 
-    app.querySelectorAll('[data-key]').forEach((c) => c.onchange = () => { c.checked ? (e.erledigt[c.dataset.key] = true) : delete e.erledigt[c.dataset.key]; einkaufSpeichern(); viewEinkauf(); });
-    app.querySelectorAll('[data-extra]').forEach((c) => c.onchange = () => { e.extra[c.dataset.extra].erledigt = c.checked; einkaufSpeichern(); viewEinkauf(); });
-    app.querySelectorAll('[data-delextra]').forEach((b) => b.onclick = (ev) => { ev.preventDefault(); e.extra.splice(Number(b.dataset.delextra), 1); einkaufSpeichern(); viewEinkauf(); });
-    app.querySelectorAll('[data-pm]').forEach((b) => b.onclick = () => { const x = imEinkauf(b.dataset.pm); x.portionen = Math.max(1, x.portionen + Number(b.dataset.d)); einkaufSpeichern(); viewEinkauf(); });
-    app.querySelectorAll('[data-raus]').forEach((b) => b.onclick = () => { e.rezepte = e.rezepte.filter((x) => x.id !== b.dataset.raus); einkaufSpeichern(); viewEinkauf(); });
+    app.querySelectorAll('[data-key]').forEach((c) => c.onchange = () => { planAendern({ typ: 'erledigt', key: c.dataset.key, wert: c.checked }); viewEinkauf(); });
+    app.querySelectorAll('[data-extra]').forEach((c) => c.onchange = () => { planAendern({ typ: 'extraErledigt', id: c.dataset.extra, wert: c.checked }); viewEinkauf(); });
+    app.querySelectorAll('[data-delextra]').forEach((b) => b.onclick = (ev) => { ev.preventDefault(); planAendern({ typ: 'extraWeg', id: b.dataset.delextra }); viewEinkauf(); });
+    app.querySelectorAll('[data-pm]').forEach((b) => b.onclick = () => { const x = imEinkauf(b.dataset.pm); if (!x) return; planAendern({ typ: 'portionen', id: x.id, portionen: Math.max(1, x.portionen + Number(b.dataset.d)) }); viewEinkauf(); });
+    app.querySelectorAll('[data-raus]').forEach((b) => b.onclick = () => { planAendern({ typ: 'rezeptRaus', id: b.dataset.raus }); viewEinkauf(); });
     const alsWoche = $('#alsWoche'); if (alsWoche) alsWoche.onclick = async () => {
       if (state.woche.rezepte.length && !(await bestaetigen('Wochenplan ersetzen?', 'Der bisherige Wochenplan wird durch die geplanten Gerichte ersetzt. Die Einkaufsliste bleibt unverändert.', 'Übernehmen'))) return;
-      state.woche = { rezepte: e.rezepte.map((x) => ({ id: x.id, portionen: x.portionen })), seit: new Date().toISOString() };
-      store.set(K.woche, state.woche);
+      planAendern({ typ: 'wocheSetzen', rezepte: state.einkauf.rezepte.map((x) => ({ id: x.id, portionen: x.portionen })), seit: new Date().toISOString() });
       toast('Wochenplan übernommen – du kannst jetzt die nächste Liste planen');
     };
     // Optionen je Position: Bestand und Vorrat
@@ -800,12 +925,12 @@
     app.querySelectorAll('[data-bestand]').forEach((f) => f.onsubmit = (ev) => {
       ev.preventDefault();
       const wert = parseMenge(f.querySelector('input').value);
-      if (wert && wert > 0) e.bestand[f.dataset.bestand] = wert; else delete e.bestand[f.dataset.bestand];
-      offeneOptionen = null; einkaufSpeichern(); viewEinkauf();
+      planAendern({ typ: 'bestand', key: f.dataset.bestand, wert: wert && wert > 0 ? wert : null });
+      offeneOptionen = null; viewEinkauf();
     });
-    app.querySelectorAll('[data-bestandweg]').forEach((b) => b.onclick = () => { delete e.bestand[b.dataset.bestandweg]; offeneOptionen = null; einkaufSpeichern(); viewEinkauf(); });
-    app.querySelectorAll('[data-akt]').forEach((b) => b.onclick = () => { e.aktiviert[b.dataset.akt] = true; einkaufSpeichern(); viewEinkauf(); });
-    app.querySelectorAll('[data-deakt]').forEach((b) => b.onclick = () => { delete e.aktiviert[b.dataset.deakt]; offeneOptionen = null; einkaufSpeichern(); viewEinkauf(); });
+    app.querySelectorAll('[data-bestandweg]').forEach((b) => b.onclick = () => { planAendern({ typ: 'bestand', key: b.dataset.bestandweg, wert: null }); offeneOptionen = null; viewEinkauf(); });
+    app.querySelectorAll('[data-akt]').forEach((b) => b.onclick = () => { planAendern({ typ: 'aktiviert', key: b.dataset.akt, wert: true }); viewEinkauf(); });
+    app.querySelectorAll('[data-deakt]').forEach((b) => b.onclick = () => { planAendern({ typ: 'aktiviert', key: b.dataset.deakt, wert: false }); offeneOptionen = null; viewEinkauf(); });
     app.querySelectorAll('[data-vorrat]').forEach((b) => b.onclick = async () => {
       const name = b.dataset.vorrat; const war = istVorrat(name);
       const ok = await aendern((d) => {
@@ -818,8 +943,8 @@
       ev.preventDefault();
       const t = $('#extraText').value.trim(); if (!t) return;
       letzterBereich = $('#extraBereich').value;
-      e.extra.push({ text: t, bereich: letzterBereich, erledigt: false });
-      einkaufSpeichern(); viewEinkauf(); $('#extraText').focus();
+      planAendern({ typ: 'extraNeu', item: { id: neueId(), text: t, bereich: letzterBereich, erledigt: false } });
+      viewEinkauf(); $('#extraText').focus();
     };
 
     const kopieren = async () => {
@@ -839,7 +964,7 @@
     const kop = $('#kopieren'); if (kop) kop.onclick = kopieren;
     const leer = $('#leeren'); if (leer) leer.onclick = async () => {
       if (!(await bestaetigen('Einkaufsliste leeren?', 'Alle ausgewählten Gerichte und zusätzlichen Artikel werden entfernt.', 'Leeren'))) return;
-      state.einkauf = { rezepte: [], extra: [], erledigt: {}, bestand: {}, aktiviert: {} }; einkaufSpeichern(); viewEinkauf();
+      planAendern({ typ: 'einkaufLeeren' }); viewEinkauf();
     };
   }
 
@@ -1000,11 +1125,11 @@ Rezepte:
       <div class="empty"><h2>Der Wochenplan ist leer</h2><p>Plane Gerichte auf der <a href="#/einkauf">Einkaufsliste</a> und tippe dort auf „Als Wochenplan übernehmen“.</p></div>`}`;
 
     app.querySelectorAll('[data-wraus]').forEach((b) => b.onclick = () => {
-      w.rezepte = w.rezepte.filter((x) => x.id !== b.dataset.wraus); store.set(K.woche, w); viewWoche();
+      planAendern({ typ: 'wocheRaus', id: b.dataset.wraus }); viewWoche();
     });
     const leer = $('#wocheLeeren'); if (leer) leer.onclick = async () => {
       if (!(await bestaetigen('Wochenplan leeren?', 'Alle Gerichte werden aus dem Wochenplan entfernt. Die Rezepte selbst bleiben erhalten.', 'Leeren'))) return;
-      state.woche = { rezepte: [], seit: null }; store.set(K.woche, state.woche); viewWoche();
+      planAendern({ typ: 'wocheLeeren' }); viewWoche();
     };
   }
 
@@ -1049,6 +1174,13 @@ Rezepte:
               <li>Token kopieren und hier einfügen.</li>
             </ol>
           </div>
+        </section>
+        <section class="panel">
+          <h2>Gemeinsame Planung</h2>
+          <p class="help">${verbunden
+            ? 'Wochenplan, Einkaufsliste und Bestand werden mit allen Geräten geteilt, auf denen der GitHub-Zugang eingetragen ist. Gespeichert wird in <code>planung.json</code> im eigenen Branch „planung“ – so wird die Webseite dabei nicht jedes Mal neu veröffentlicht.'
+            : 'Ohne GitHub-Zugang bleiben Wochenplan, Einkaufsliste und Bestand nur auf diesem Gerät. Mit Zugang werden sie mit allen Geräten geteilt.'}</p>
+          ${verbunden ? `<p class="help">${planQueue.length ? `${planQueue.length} Änderung(en) warten auf die Übertragung.` : 'Alles übertragen.'}</p>` : ''}
         </section>
         <section class="panel">
           <h2>Kategorien</h2>
@@ -1100,7 +1232,7 @@ Rezepte:
           await aendern((d) => { d.kategorien = lokal.kategorien; d.rezepte = lokal.rezepte; }, 'Lokale Änderungen übernommen');
         } else { state.data = normalisieren(daten); store.set(K.daten, state.data); }
         state.lokalGeaendert = false; store.set(K.lokal, false); state.quelle = 'github';
-        toast('Verbindung erfolgreich – Bearbeiten ist aktiv'); syncbar(); viewEinstellungen();
+        toast('Verbindung erfolgreich – Bearbeiten ist aktiv'); syncbar(); viewEinstellungen(); planHolen();
       } catch (err) { toast(err.message, 5000); }
     };
     const tr = $('#trennen'); if (tr) tr.onclick = () => { state.gh.token = ''; store.set(K.gh, state.gh); toast('Token von diesem Gerät entfernt'); viewEinstellungen(); };
@@ -1171,8 +1303,8 @@ Rezepte:
     else if (seite === 'import') viewImport(id);
     else if (seite === 'web') vonWeb(id);
     else if (seite === 'bearbeiten') viewEditor(id);
-    else if (seite === 'woche') viewWoche();
-    else if (seite === 'einkauf') viewEinkauf();
+    else if (seite === 'woche') { viewWoche(); planHolen(); }
+    else if (seite === 'einkauf') { viewEinkauf(); planHolen(); }
     else if (seite === 'einstellungen') viewEinstellungen();
     else viewListe();
     if (seite !== undefined && seite !== '') window.scrollTo(0, 0);
@@ -1181,15 +1313,20 @@ Rezepte:
   window.addEventListener('hashchange', route);
   // Beim Zurückkehren in die App (z. B. vom Startbildschirm) neue Rezepte holen
   document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState === 'visible') planHolen();
     if (document.visibilityState === 'visible' && !state.busy && !location.hash.startsWith('#/bearbeiten') && !location.hash.startsWith('#/neu') && !location.hash.startsWith('#/import') && !location.hash.startsWith('#/einstellungen')) {
       await laden(); route();
     }
   });
 
   (async () => {
+    const p0 = planNormalisieren({ einkauf: state.einkauf, woche: state.woche }); state.einkauf = p0.einkauf; state.woche = p0.woche;
     badge();
     await laden();
     route();
+    planHolen();
+    // Solange Woche oder Einkaufsliste offen sind, alle 30 Sekunden nach Änderungen anderer Geräte schauen
+    setInterval(() => { if (document.visibilityState === 'visible' && /^#\/(einkauf|woche)/.test(location.hash)) planHolen(); }, 30000);
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
