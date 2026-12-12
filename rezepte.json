@@ -1,14 +1,17 @@
 {
   "version": 1,
   "kategorien": [
-    "Hauptgericht"
+    "Hauptgericht",
+    "Nudeln & Pasta"
   ],
   "rezepte": [
     {
       "id": "one-pot-orzo",
       "titel": "One Pot Orzo",
-      "kategorie": "Hauptgericht",
-      "tags": [],
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch"
+      ],
       "portionen": 4,
       "zeit": 25,
       "zutaten": [
