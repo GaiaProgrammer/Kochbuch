@@ -315,7 +315,7 @@
         "vegetarisch"
       ],
       "portionen": 4,
-      "zeit": 100,
+      "zeit": null,
       "zutaten": [
         {
           "menge": 2,
