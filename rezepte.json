@@ -1,7 +1,8 @@
 {
   "version": 1,
   "kategorien": [
-    "Nudeln & Pasta"
+    "Nudeln & Pasta",
+    "Reisgerichte"
   ],
   "rezepte": [
     {
@@ -411,6 +412,93 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "https://www.rewe.de/rezepte/briam-feta/"
+    },
+    {
+      "id": "reisnudel-brokkoli-pfanne",
+      "titel": "Reisnudel-Brokkoli-Pfanne",
+      "kategorie": "Reisgerichte",
+      "tags": [
+        "vegan"
+      ],
+      "portionen": 4,
+      "zeit": 30,
+      "zutaten": [
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Reisnudeln",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Brokkoli (ca. 500 g)",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "rote Paprikaschote",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "frische Mungobohnenkeime",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Rapsöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "geröstete Sojakerne",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": 125,
+          "einheit": "ml",
+          "name": "Gemüsebrühe",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 2,
+          "einheit": "TL",
+          "name": "gemahlener Kreuzkümmel",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 4,
+          "einheit": "EL",
+          "name": "Sojasauce",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 4,
+          "einheit": "EL",
+          "name": "Petersilie",
+          "bereich": "Tiefkühl"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "https://www.rewe.de/rezepte/reisnudeln-brokkoli-pfanne/"
     }
   ],
   "vorrat": [
