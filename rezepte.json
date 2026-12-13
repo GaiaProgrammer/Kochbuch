@@ -682,6 +682,225 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "https://www.rewe.de/rezepte/pide-vegane-fuellung/"
+    },
+    {
+      "id": "next-generation-veggie-burger",
+      "titel": "Next Generation Veggie Burger",
+      "kategorie": "Teigwaren",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 8,
+      "zeit": null,
+      "zutaten": [
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Weizenmehl",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Stk",
+          "name": "Würfel Hefe",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 380,
+          "einheit": "ml",
+          "name": "Milch",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Butter",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Zucker",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Sesam (weiß & schwarz)",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Grünkern (geschrotet)",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 1,
+          "einheit": "l",
+          "name": "Gemüsebrühe",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 3,
+          "einheit": "Stk",
+          "name": "Eier",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 8,
+          "einheit": "EL",
+          "name": "Paniermehl",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Knoblauchzehen",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 3,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Rote-Beete-Saft",
+          "bereich": "Getränke"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "frischer Schnittlauch",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Äpfel (Boskoop)",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Sonnenblumenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 125,
+          "einheit": "g",
+          "name": "brauner Zucker",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 175,
+          "einheit": "ml",
+          "name": "Weißweinessig",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Stk",
+          "name": "Zitrone",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Gewürzgurken",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Senf",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Honig",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 6,
+          "einheit": "EL",
+          "name": "Salatcreme",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 2,
+          "einheit": "TL",
+          "name": "Tomatenmark",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Röstzwiebeln",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Dill",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 8,
+          "einheit": "Scheiben",
+          "name": "Cheddar",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Rotkohl (frisch)",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salat",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Petersilie",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Thymian",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Paprikapulver",
+          "bereich": "Gewürze"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "https://www.kerrygold.de/rezepte/next-generation-veggie-burger/"
     }
   ],
   "vorrat": [
