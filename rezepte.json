@@ -3,7 +3,8 @@
   "kategorien": [
     "Nudeln & Pasta",
     "Reisgerichte",
-    "Karoffeln & Co."
+    "Karoffeln & Co.",
+    "Andere Getreide"
   ],
   "rezepte": [
     {
@@ -500,6 +501,93 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "https://www.rewe.de/rezepte/reisnudeln-brokkoli-pfanne/"
+    },
+    {
+      "id": "kuerbis-ebly-mit-mandeln",
+      "titel": "Kürbis-Ebly mit Mandeln",
+      "kategorie": "Andere Getreide",
+      "tags": [
+        "vegan"
+      ],
+      "portionen": 4,
+      "zeit": 30,
+      "zutaten": [
+        {
+          "menge": 70,
+          "einheit": "g",
+          "name": "Mandelkerne (abgezogen)",
+          "bereich": "Brot & Backwaren"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 700,
+          "einheit": "g",
+          "name": "Hokkaido-Kürbis",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Pck",
+          "name": "Salbei, frisch",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 3,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 2,
+          "einheit": "TL",
+          "name": "Tomatenmark",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Ebly (vorgegarte Weizenkörner)",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 1.5,
+          "einheit": "TL",
+          "name": "Gemüsebrühepulver",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Stk",
+          "name": "Zitrone",
+          "bereich": "Obst & Gemüse"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "https://www.rewe.de/rezepte/kuerbis-ebly-mandeln/"
     }
   ],
   "vorrat": [
