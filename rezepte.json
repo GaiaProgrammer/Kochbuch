@@ -306,6 +306,111 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "https://likeyoulikeit.de/rezept/pad-thai-mit-like-chicken/"
+    },
+    {
+      "id": "briam-mit-feta",
+      "titel": "Briam mit Feta",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 4,
+      "zeit": 100,
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Zwiebeln",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 3,
+          "einheit": "Stk",
+          "name": "Zehe(n) Knoblauch",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 5,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 300,
+          "einheit": "ml",
+          "name": "passierte Tomaten (400 g)",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Oregano (getrocknet)",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Zucker",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Zucchini",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Aubergine",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 650,
+          "einheit": "g",
+          "name": "Kartoffeln (festkochend)",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 3,
+          "einheit": "Stk",
+          "name": "Tomaten",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Oregano",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Sonnenblumenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Feta",
+          "bereich": "Kühlregal"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "https://www.rewe.de/rezepte/briam-feta/"
     }
   ],
   "vorrat": [
