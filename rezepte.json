@@ -4,7 +4,8 @@
     "Nudeln & Pasta",
     "Reisgerichte",
     "Karoffeln & Co.",
-    "Andere Getreide"
+    "Andere Getreide",
+    "Teigwaren"
   ],
   "rezepte": [
     {
@@ -588,6 +589,99 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "https://www.rewe.de/rezepte/kuerbis-ebly-mandeln/"
+    },
+    {
+      "id": "pide-mit-veganer-fuellung",
+      "titel": "Pide mit veganer Füllung",
+      "kategorie": "Teigwaren",
+      "tags": [
+        "vegan"
+      ],
+      "portionen": 4,
+      "zeit": 35,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "rote Paprika",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "rote Peperoni",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Bund",
+          "name": "glatte Petersilie",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Gemüsezwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehen",
+          "name": "Knoblauch",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Sonnenblumenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "veganes Hack",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Tomatenmark",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Balsamicoessig",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "brauner Zucker",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "rechteckiger Pizzateig aus der Frischetheke",
+          "bereich": "Kühlregal"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "https://www.rewe.de/rezepte/pide-vegane-fuellung/"
     }
   ],
   "vorrat": [
