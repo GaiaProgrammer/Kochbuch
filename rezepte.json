@@ -101,6 +101,99 @@
       ],
       "notizen": "",
       "quelle": "https://www.rewe.de/rezepte/one-pot-orzo/"
+    },
+    {
+      "id": "tagliatelle-mit-mangold",
+      "titel": "Tagliatelle mit Mangold",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 4,
+      "zeit": 40,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Knoblauchzehe",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Mangold",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Stk",
+          "name": "Brötchen (vom Vortag)",
+          "bereich": "Brot & Backwaren"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Butter",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "getrocknete Chiliflocken",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Weizenmehl Type 405",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 150,
+          "einheit": "ml",
+          "name": "Milch",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 360,
+          "einheit": "g",
+          "name": "Tagliatelle",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Mascarpone",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 3,
+          "einheit": "TL",
+          "name": "Zitronensaft",
+          "bereich": "Obst & Gemüse"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "https://www.rewe.de/rezepte/tagliatelle-mit-mangold/"
     }
   ],
   "vorrat": [
