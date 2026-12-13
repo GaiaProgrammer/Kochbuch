@@ -194,6 +194,118 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "https://www.rewe.de/rezepte/tagliatelle-mit-mangold/"
+    },
+    {
+      "id": "pad-thai",
+      "titel": "Pad Thai",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch",
+        "asiatisch"
+      ],
+      "portionen": 4,
+      "zeit": null,
+      "zutaten": [
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "breite Reisnudeln",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Tamarindenpaste",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Wasser",
+          "bereich": "Getränke"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Zucker",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Sojasauce",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Blatt Nori-Algen",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Sesamöl zum Braten",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Knoblauchzehen",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Bohnensprossen",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Karotten",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Frühlingszwiebeln",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Limette",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Petersilie",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Stk",
+          "name": "frische rote Chilischote",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Handvoll",
+          "name": "gesalzene, geröstete Erdnüsse",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 1,
+          "einheit": "Pck",
+          "name": "Like Chicken",
+          "bereich": "Kühlregal"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "https://likeyoulikeit.de/rezept/pad-thai-mit-like-chicken/"
     }
   ],
   "vorrat": [
