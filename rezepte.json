@@ -2,7 +2,8 @@
   "version": 1,
   "kategorien": [
     "Nudeln & Pasta",
-    "Reisgerichte"
+    "Reisgerichte",
+    "Karoffeln & Co."
   ],
   "rezepte": [
     {
@@ -311,7 +312,7 @@
     {
       "id": "briam-mit-feta",
       "titel": "Briam mit Feta",
-      "kategorie": "Nudeln & Pasta",
+      "kategorie": "Karoffeln & Co.",
       "tags": [
         "vegetarisch"
       ],
