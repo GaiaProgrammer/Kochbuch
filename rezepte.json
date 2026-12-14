@@ -1219,6 +1219,81 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "Einfach Italien, S. 86"
+    },
+    {
+      "id": "gemuese-risotto",
+      "titel": "Gemüse-Risotto",
+      "kategorie": "Reisgerichte",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 4,
+      "zeit": 45,
+      "zutaten": [
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Butter",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zwiebeln",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Knoblauchzehe",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Risottoreis",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 1000,
+          "einheit": "ml",
+          "name": "Gemüsebrühe",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Grüne Bohnen",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 2,
+          "einheit": "Bund",
+          "name": "Basilikum",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "TK-Erbsen",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Parmesan",
+          "bereich": "Kühlregal"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "Einfach Italien, S. 141"
     }
   ],
   "vorrat": [
