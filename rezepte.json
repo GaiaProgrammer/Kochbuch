@@ -1578,6 +1578,87 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "Rezepte unter 30 Minuten, S. 102"
+    },
+    {
+      "id": "one-pot-pasta",
+      "titel": "One-Pot-Pasta",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 4,
+      "zeit": null,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Paprika (rot)",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "vegetarisches Hack",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Tomatenmark",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 3,
+          "einheit": "EL",
+          "name": "Süßer Senf",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Sojasoße",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 50,
+          "einheit": "ml",
+          "name": "Balsamicoessig",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Nudeln",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Schmand",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "Rezepte unter 30 Minuten, S. 105"
     }
   ],
   "vorrat": [
