@@ -1144,6 +1144,81 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "Einfach Italien, S. 67"
+    },
+    {
+      "id": "linguine-con-spinaci",
+      "titel": "Linguine con Spinaci",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 4,
+      "zeit": 20,
+      "zutaten": [
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Linguine",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Zwiebeln",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 6,
+          "einheit": "Stk",
+          "name": "Knoblauchzehe",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Blattspinat",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Kürbiskerne",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Balsamicoessig",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Sahne",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "Einfach Italien, S. 86"
     }
   ],
   "vorrat": [
