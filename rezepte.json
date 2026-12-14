@@ -319,13 +319,13 @@
         {
           "menge": 2,
           "einheit": "Stk",
-          "name": "Zwiebeln",
+          "name": "Zwiebel",
           "bereich": "Obst & Gemüse"
         },
         {
           "menge": 3,
           "einheit": "Stk",
-          "name": "Zehe(n) Knoblauch",
+          "name": "Knoblauchzehe",
           "bereich": "Obst & Gemüse"
         },
         {
@@ -337,13 +337,13 @@
         {
           "menge": 300,
           "einheit": "ml",
-          "name": "passierte Tomaten (400 g)",
+          "name": "passierte Tomaten",
           "bereich": "Konserven"
         },
         {
           "menge": 1,
           "einheit": "TL",
-          "name": "Oregano (getrocknet)",
+          "name": "Oregano",
           "bereich": "Gewürze"
         },
         {
