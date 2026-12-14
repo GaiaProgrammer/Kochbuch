@@ -901,6 +901,75 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "https://www.kerrygold.de/rezepte/next-generation-veggie-burger/"
+    },
+    {
+      "id": "bucatini-all-amatriciana",
+      "titel": "Bucatini all'Amatriciana",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 4,
+      "zeit": 25,
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Rote Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 2,
+          "einheit": "Dosen",
+          "name": "Stückige Tomaten",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 1,
+          "einheit": "Prise",
+          "name": "Zucker",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Bucatini",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "vegetraischer Speck",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 1,
+          "einheit": "",
+          "name": "rote Chili",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Parmesan",
+          "bereich": "Kühlregal"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "Einfach Italien, S. 78"
     }
   ],
   "vorrat": [
