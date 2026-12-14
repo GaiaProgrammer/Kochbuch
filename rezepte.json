@@ -1027,6 +1027,45 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "https://www.rewe.de/rezepte/schnelle-penne-spinat/"
+    },
+    {
+      "id": "spaghetti-cacio-e-pepe",
+      "titel": "Spaghetti Cacio e Pepe",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 4,
+      "zeit": null,
+      "zutaten": [
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Spaghetti",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Parmesan",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "Einfach Italien, S. 114"
     }
   ],
   "vorrat": [
