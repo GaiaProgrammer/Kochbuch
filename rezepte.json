@@ -1653,6 +1653,52 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "Rezepte unter 30 Minuten, S. 105"
+    },
+    {
+      "id": "gebratene-spaetzlepfanne",
+      "titel": "Gebratene Spätzlepfanne",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch",
+        "schnell"
+      ],
+      "portionen": 4,
+      "zeit": null,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Butter",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Spätzle",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stange",
+          "name": "Lauch",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Kirschtomaten",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Feta",
+          "bereich": "Kühlregal"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "Rezepte unter 30 Minuten, S. 109"
     }
   ],
   "vorrat": [
