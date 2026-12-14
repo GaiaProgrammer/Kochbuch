@@ -1524,49 +1524,49 @@
           "menge": 2,
           "einheit": "Stk",
           "name": "Knoblauchzehe",
-          "bereich": "Sonstiges"
+          "bereich": "Obst & Gemüse"
         },
         {
           "menge": 1,
           "einheit": "Stk",
           "name": "Zwiebel",
-          "bereich": "Sonstiges"
+          "bereich": "Obst & Gemüse"
         },
         {
           "menge": 150,
           "einheit": "g",
           "name": "Blattspinat",
-          "bereich": "Sonstiges"
+          "bereich": "Obst & Gemüse"
         },
         {
           "menge": 3,
           "einheit": "EL",
           "name": "Olivenöl",
-          "bereich": "Sonstiges"
+          "bereich": "Vorrat"
         },
         {
           "menge": 400,
           "einheit": "g",
           "name": "Gnocchi",
-          "bereich": "Sonstiges"
+          "bereich": "Kühlregal"
         },
         {
           "menge": 250,
           "einheit": "g",
           "name": "Sahne",
-          "bereich": "Sonstiges"
+          "bereich": "Konserven"
         },
         {
           "menge": 1,
           "einheit": "EL",
           "name": "Balsamicoessig",
-          "bereich": "Sonstiges"
+          "bereich": "Vorrat"
         },
         {
           "menge": 50,
           "einheit": "g",
           "name": "Parmesan",
-          "bereich": "Sonstiges"
+          "bereich": "Kühlregal"
         }
       ],
       "zubereitung": [],
