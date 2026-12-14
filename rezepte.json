@@ -1363,6 +1363,82 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "Rezepte unter 30 Minuten, S. 253"
+    },
+    {
+      "id": "gruene-stulle",
+      "titel": "Grüne Stulle",
+      "kategorie": "Teigwaren",
+      "tags": [
+        "vegetarisch",
+        "schnell"
+      ],
+      "portionen": 2,
+      "zeit": 15,
+      "zutaten": [
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Champignons",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Sojasoße",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 1,
+          "einheit": "Bund",
+          "name": "Basilikum",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Rucola",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Frischkäse",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 4,
+          "einheit": "Scheibe",
+          "name": "Brot",
+          "bereich": "Brot & Backwaren"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Stullengewürz",
+          "bereich": "Gewürze"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "Rezepte unter 30 Minuten, S. 77"
     }
   ],
   "vorrat": [
