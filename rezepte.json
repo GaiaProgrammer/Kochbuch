@@ -970,6 +970,63 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "Einfach Italien, S. 78"
+    },
+    {
+      "id": "schnelle-penne-mit-spinat",
+      "titel": "Schnelle Penne mit Spinat",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 4,
+      "zeit": 25,
+      "zutaten": [
+        {
+          "menge": 450,
+          "einheit": "g",
+          "name": "Rahmspinat",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Nudeln",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Schmelzkäse",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Knoblauchzehe",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Tomaten",
+          "bereich": "Obst & Gemüse"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "https://www.rewe.de/rezepte/schnelle-penne-spinat/"
     }
   ],
   "vorrat": [
