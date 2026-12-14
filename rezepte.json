@@ -224,12 +224,6 @@
           "bereich": "Gewürze"
         },
         {
-          "menge": 50,
-          "einheit": "ml",
-          "name": "Wasser",
-          "bereich": "Getränke"
-        },
-        {
           "menge": 2,
           "einheit": "EL",
           "name": "Zucker",
@@ -250,13 +244,13 @@
         {
           "menge": 2,
           "einheit": "EL",
-          "name": "Sesamöl zum Braten",
+          "name": "Sesamöl",
           "bereich": "Konserven"
         },
         {
           "menge": 2,
           "einheit": "Stk",
-          "name": "Knoblauchzehen",
+          "name": "Knoblauchzehe",
           "bereich": "Obst & Gemüse"
         },
         {
@@ -268,13 +262,13 @@
         {
           "menge": 2,
           "einheit": "Stk",
-          "name": "Karotten",
+          "name": "Möhre",
           "bereich": "Obst & Gemüse"
         },
         {
           "menge": 2,
           "einheit": "Stk",
-          "name": "Frühlingszwiebeln",
+          "name": "Frühlingszwiebel",
           "bereich": "Obst & Gemüse"
         },
         {
@@ -292,7 +286,7 @@
         {
           "menge": 0.5,
           "einheit": "Stk",
-          "name": "frische rote Chilischote",
+          "name": "rote Chili",
           "bereich": "Obst & Gemüse"
         },
         {
