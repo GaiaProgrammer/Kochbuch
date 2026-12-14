@@ -33,7 +33,7 @@
         {
           "menge": 1,
           "einheit": "Stk",
-          "name": "rote Chilischote",
+          "name": "rote Chili",
           "bereich": "Gewürze"
         },
         {
@@ -57,13 +57,13 @@
         {
           "menge": 1,
           "einheit": "Stk",
-          "name": "gelbe Paprika",
+          "name": "Paprika (gelb)",
           "bereich": "Obst & Gemüse"
         },
         {
           "menge": 250,
           "einheit": "g",
-          "name": "Orzo Pasta (Kritharaki)",
+          "name": "Kritharaki",
           "bereich": "Trockenware"
         },
         {
