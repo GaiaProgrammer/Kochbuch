@@ -1439,6 +1439,82 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "Rezepte unter 30 Minuten, S. 77"
+    },
+    {
+      "id": "schnelle-quesadilla",
+      "titel": "Schnelle Quesadilla",
+      "kategorie": "Teigwaren",
+      "tags": [
+        "vegetarisch",
+        "schnell"
+      ],
+      "portionen": 4,
+      "zeit": 15,
+      "zutaten": [
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Crème fraîche",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Knoblauchzehe",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Avocado",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Kirschtomaten",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Dose",
+          "name": "Mais",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 4,
+          "einheit": "Stk",
+          "name": "Wraps",
+          "bereich": "Brot & Backwaren"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Cheddar, gerieben",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 4,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "Rezepte unter 30 Minuten, S. 85"
     }
   ],
   "vorrat": [
