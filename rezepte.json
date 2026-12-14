@@ -434,15 +434,15 @@
           "bereich": "Gewürze"
         },
         {
-          "menge": 1,
-          "einheit": "Stk",
-          "name": "Brokkoli (ca. 500 g)",
+          "menge": 500,
+          "einheit": "g",
+          "name": "Brokkoli",
           "bereich": "Obst & Gemüse"
         },
         {
           "menge": 1,
           "einheit": "Stk",
-          "name": "rote Paprikaschote",
+          "name": "Paprika (rot)",
           "bereich": "Obst & Gemüse"
         },
         {
