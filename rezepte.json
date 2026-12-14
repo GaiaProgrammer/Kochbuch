@@ -1069,6 +1069,81 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "Einfach Italien, S. 114"
+    },
+    {
+      "id": "tagliatelle-ai-funghi",
+      "titel": "Tagliatelle ai Funghi",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 4,
+      "zeit": 25,
+      "zutaten": [
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Tagliatelle",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Champignons",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Austernpilze",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Rote Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Thymian",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 3,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Gemüsebrühe",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 3,
+          "einheit": "Stangen",
+          "name": "Frühlingszwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "Einfach Italien, S. 67"
     }
   ],
   "vorrat": [
