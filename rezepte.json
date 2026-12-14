@@ -696,8 +696,8 @@
         },
         {
           "menge": 0.5,
-          "einheit": "Stk",
-          "name": "Würfel Hefe",
+          "einheit": "Würfel",
+          "name": "Hefe",
           "bereich": "Kühlregal"
         },
         {
