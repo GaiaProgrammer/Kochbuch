@@ -1699,6 +1699,69 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "Rezepte unter 30 Minuten, S. 109"
+    },
+    {
+      "id": "couscous-mit-tomaten-und-wuerzigem-dip",
+      "titel": "Couscous mit Tomaten und würzigem Dip",
+      "kategorie": "Andere Getreide",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 2,
+      "zeit": null,
+      "zutaten": [
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Couscous",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Kirschtomaten",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 125,
+          "einheit": "g",
+          "name": "Schmand",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Balsamicoessig",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Knoblauchzehe",
+          "bereich": "Obst & Gemüse"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "Rezepte unter 30 Minuten, S. 110"
     }
   ],
   "vorrat": [
