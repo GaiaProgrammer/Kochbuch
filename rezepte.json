@@ -1309,55 +1309,55 @@
           "menge": 1,
           "einheit": "Stk",
           "name": "Paprika",
-          "bereich": "Sonstiges"
+          "bereich": "Obst & Gemüse"
         },
         {
           "menge": 1,
           "einheit": "Stk",
           "name": "Möhre",
-          "bereich": "Sonstiges"
+          "bereich": "Obst & Gemüse"
         },
         {
           "menge": 2,
           "einheit": "EL",
           "name": "Sonnenblumenöl",
-          "bereich": "Sonstiges"
+          "bereich": "Vorrat"
         },
         {
           "menge": 1,
           "einheit": "Dose",
           "name": "Stückige Tomaten",
-          "bereich": "Sonstiges"
+          "bereich": "Konserven"
         },
         {
           "menge": 400,
           "einheit": "g",
           "name": "Nudeln",
-          "bereich": "Sonstiges"
+          "bereich": "Trockenware"
         },
         {
           "menge": 2,
           "einheit": "Stk",
           "name": "Frühlingszwiebel",
-          "bereich": "Sonstiges"
+          "bereich": "Obst & Gemüse"
         },
         {
           "menge": 100,
           "einheit": "g",
           "name": "TK-Erbsen",
-          "bereich": "Sonstiges"
+          "bereich": "Tiefkühl"
         },
         {
           "menge": null,
           "einheit": "",
           "name": "Salz",
-          "bereich": "Sonstiges"
+          "bereich": "Gewürze"
         },
         {
           "menge": null,
           "einheit": "",
           "name": "Currypulver",
-          "bereich": "Sonstiges"
+          "bereich": "Gewürze"
         }
       ],
       "zubereitung": [],
