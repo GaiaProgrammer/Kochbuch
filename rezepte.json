@@ -1515,6 +1515,69 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "Rezepte unter 30 Minuten, S. 85"
+    },
+    {
+      "id": "one-pot-gnocchi",
+      "titel": "One-Pot-Gnocchi",
+      "kategorie": "Karoffeln & Co.",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 2,
+      "zeit": null,
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Knoblauchzehe",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Blattspinat",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": 3,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Gnocchi",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Sahne",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Balsamicoessig",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Parmesan",
+          "bereich": "Sonstiges"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "Rezepte unter 30 Minuten, S. 102"
     }
   ],
   "vorrat": [
