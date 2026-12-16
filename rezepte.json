@@ -1826,6 +1826,76 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "Tim Mälzer 24/7, S. 146"
+    },
+    {
+      "id": "karotffeln-gurkensalat-und-spiegelei",
+      "titel": "Karotffeln, Gurkensalat und Spiegelei",
+      "kategorie": "Karoffeln & Co.",
+      "tags": [
+        "vegetarisch",
+        "haltbar"
+      ],
+      "portionen": 3,
+      "zeit": 30,
+      "zutaten": [
+        {
+          "menge": 1000,
+          "einheit": "g",
+          "name": "Kartoffeln (vorwiegend festkochend)",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Gurke",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 4,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Senf",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "TK-Dill",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 4,
+          "einheit": "Stk",
+          "name": "Eier",
+          "bereich": "Kühlregal"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
