@@ -1893,7 +1893,13 @@
           "bereich": "Kühlregal"
         }
       ],
-      "zubereitung": [],
+      "zubereitung": [
+        "Kartoffeln kochen",
+        "Gurke schälen, salzen und trockenpressen",
+        "Salatdressing herstellen",
+        "Spiegeleier nach Wunsch braten",
+        "Salat kurz vor dem Servieren mit Dressing vermengen"
+      ],
       "notizen": "",
       "quelle": ""
     }
