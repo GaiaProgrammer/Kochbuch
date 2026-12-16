@@ -1762,6 +1762,70 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "Rezepte unter 30 Minuten, S. 110"
+    },
+    {
+      "id": "linguine-carbonara",
+      "titel": "Linguine Carbonara",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch",
+        "haltbar"
+      ],
+      "portionen": 4,
+      "zeit": 25,
+      "zutaten": [
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Linguine",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 6,
+          "einheit": "Stk",
+          "name": "Eier",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Vegetarischer Speck",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Butter",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 125,
+          "einheit": "g",
+          "name": "Parmesan",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "TK-Petersilie",
+          "bereich": "Tiefkühl"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "Tim Mälzer 24/7, S. 146"
     }
   ],
   "vorrat": [
