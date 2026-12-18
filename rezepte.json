@@ -1956,6 +1956,79 @@
       ],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "doener",
+      "titel": "Döner",
+      "kategorie": "Teigwaren",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 4,
+      "zeit": 30,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Fladenbrot",
+          "bereich": "Brot & Backwaren"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Salat",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 125,
+          "einheit": "g",
+          "name": "Veganes Tzaziki",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 125,
+          "einheit": "g",
+          "name": "Rotkohl",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Like Döner",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 75,
+          "einheit": "g",
+          "name": "Feta",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Stk",
+          "name": "Gurke",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Fleischtomate",
+          "bereich": "Obst & Gemüse"
+        }
+      ],
+      "zubereitung": [
+        "Like Döner anbraten",
+        "Fladenbrot vierteln und im Kontakgrill toasten",
+        "Mit Zutaten befüllen"
+      ],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
