@@ -2029,6 +2029,135 @@
       ],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "farfalle-mit-linsenbolognese",
+      "titel": "Farfalle mit Linsenbolognese",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 4,
+      "zeit": 40,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Paprika (rot)",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Paprika (grün)",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Möhre",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Knollensellerie",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Olivenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Currypulver",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Lorbeerblätter",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 4,
+          "einheit": "EL",
+          "name": "Tomatenmark",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Zucker",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": 200,
+          "einheit": "ml",
+          "name": "Passierte Tomaten",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 200,
+          "einheit": "ml",
+          "name": "Gemüsebrühe",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Braune Linsen",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Oregano",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Farfalle",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Balsamicoessig",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 70,
+          "einheit": "g",
+          "name": "Parmesan",
+          "bereich": "Kühlregal"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "Rosins Rezepte, S. 144"
     }
   ],
   "vorrat": [
