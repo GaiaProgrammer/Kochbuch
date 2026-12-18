@@ -1902,6 +1902,60 @@
       ],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "wedges-mit-kraeuterquark-und-salat",
+      "titel": "Wedges mit Kräuterquark und Salat",
+      "kategorie": "Karoffeln & Co.",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 4,
+      "zeit": null,
+      "zutaten": [
+        {
+          "menge": 1000,
+          "einheit": "g",
+          "name": "Kartoffeln (vorwiegend festkochend)",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Paprikapulver Edelsüß",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Kräuterquark (lactosefrei)",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 1,
+          "einheit": "Kopf",
+          "name": "Salat",
+          "bereich": "Obst & Gemüse"
+        }
+      ],
+      "zubereitung": [
+        "Wedges würzen und im Ofen bei 200°C Umluft im Ofen backen",
+        "Salat schneiden und anrichten"
+      ],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
