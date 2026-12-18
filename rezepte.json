@@ -2158,6 +2158,82 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": "Rosins Rezepte, S. 144"
+    },
+    {
+      "id": "pasta-napoli",
+      "titel": "Pasta Napoli",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "schnell",
+        "haltbar",
+        "vegan"
+      ],
+      "portionen": 4,
+      "zeit": 15,
+      "zutaten": [
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Linguine",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 400,
+          "einheit": "ml",
+          "name": "Passierte Tomaten",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Oregano",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "TK-Basilikum",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": 150,
+          "einheit": "ml",
+          "name": "Gemüsebrühe",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Knoblauchzehe",
+          "bereich": "Obst & Gemüse"
+        }
+      ],
+      "zubereitung": [
+        "Nudeln kochen",
+        "Zwiebeln hacken und anbraten",
+        "Mit Brühe ablöschen, passierte Tomaten hinzufügen, mit Kräutern und Gewürzen abschmecken",
+        "Nach Wunsch mit Käse (z.B. Parmesan bestreuen)"
+      ],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
