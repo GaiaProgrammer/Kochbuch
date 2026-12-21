@@ -2378,6 +2378,92 @@
       ],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "tortellini-mit-tomaten-erbsen-sosse",
+      "titel": "Tortellini mit Tomaten-Erbsen-Soße",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch",
+        "haltbar"
+      ],
+      "portionen": 4,
+      "zeit": null,
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Tortellini",
+          "bereich": "Drogerie"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Gehackte Tomaten",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Sahne",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "TK-Basilikum",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Oregano",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "TK-Erbsen",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 200,
+          "einheit": "ml",
+          "name": "Gemüsebrühe",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Sonnenblumenöl",
+          "bereich": "Vorrat"
+        }
+      ],
+      "zubereitung": [
+        "Zwiebeln in Öl anbraten, mit Gemüsebrühe ablöschen",
+        "Tortellini in Sahne, Tomaten und Gewürzen kochen",
+        "5 Minuten vor Kochende TK-Erbsen hinzugeben"
+      ],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
