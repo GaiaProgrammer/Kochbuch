@@ -2609,6 +2609,68 @@
       ],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "tortellinisalat",
+      "titel": "Tortellinisalat",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch",
+        "schnell"
+      ],
+      "portionen": 4,
+      "zeit": 20,
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Tortellini",
+          "bereich": "Drogerie"
+        },
+        {
+          "menge": 1,
+          "einheit": "Glas",
+          "name": "Pesto",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 1,
+          "einheit": "Pck",
+          "name": "Mozzarellakugeln",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 1,
+          "einheit": "Bund",
+          "name": "Basilikum",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Kirschtomaten",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        }
+      ],
+      "zubereitung": [
+        "Tortellini kochen",
+        "Mit Pesto vermengen",
+        "Restliche Zutaten kleinschneiden und zu einem Salat vermengen"
+      ],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
