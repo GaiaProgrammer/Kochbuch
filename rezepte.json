@@ -2464,6 +2464,70 @@
       ],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "ofentortellini-tortellini-al-forno",
+      "titel": "Ofentortellini/ Tortellini al forno",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "haltbar",
+        "überbacken",
+        "vegetarisch"
+      ],
+      "portionen": 4,
+      "zeit": 40,
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Tortellini",
+          "bereich": "Drogerie"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Gehackte Tomaten",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Sahne",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "TK-Basilikum",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Raspelkäse",
+          "bereich": "Kühlregal"
+        }
+      ],
+      "zubereitung": [
+        "Tortellini vorkochen",
+        "Totelini mit restlichen Zutaten in einer Auflaufform vermengen",
+        "Mit Käse bestreuen",
+        "Im Ofen bei 200°C (Umluft) für 10-15 Minuten backen"
+      ],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
