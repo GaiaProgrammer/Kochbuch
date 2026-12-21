@@ -2304,6 +2304,80 @@
       ],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "tortellini-mit-feldsalat",
+      "titel": "Tortellini mit Feldsalat",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "schnell",
+        "vegan"
+      ],
+      "portionen": 4,
+      "zeit": null,
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Tortellini",
+          "bereich": "Drogerie"
+        },
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Feldsalat",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Getrocknete Tomaten",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Sonnenblumenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 75,
+          "einheit": "g",
+          "name": "Parmesan",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Kirschtomaten",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Balsamicoessig",
+          "bereich": "Vorrat"
+        }
+      ],
+      "zubereitung": [
+        "Feldsalat waschen, Tortellini nach Packungsangabe garen",
+        "Ggf. Öl in einer Pfanne erhitzen und Tomaten und gekochte Tortellini anbraten",
+        "Tortellini auf Feldsalat betten. Mit Salz, Pfeffer, Balsamicoessig und Parmesan garnieren"
+      ],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
