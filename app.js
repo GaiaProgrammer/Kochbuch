@@ -58,6 +58,25 @@
   const rezeptById = (id) => state.data.rezepte.find((r) => r.id === id);
   const sortDe = (a, b) => a.localeCompare(b, 'de');
 
+  // Nur für die Anzeige gruppieren, niemals gespeicherte Zutaten ändern.
+  function zutatenVorschlaege(rezepte) {
+    const gruppen = new Map();
+    for (const rezept of rezepte) {
+      for (const z of rezept.zutaten || []) {
+        if (typeof z?.name !== 'string') continue;
+        const name = z.name.normalize('NFC').trim().replace(/\s+/g, ' ');
+        if (!name) continue;
+        const key = name.toLocaleLowerCase('de');
+        if (!gruppen.has(key)) gruppen.set(key, new Map());
+        const varianten = gruppen.get(key);
+        varianten.set(name, (varianten.get(name) || 0) + 1);
+      }
+    }
+    return Array.from(gruppen.values(), (varianten) =>
+      [...varianten].sort((a, b) => b[1] - a[1])[0][0]
+    ).sort(sortDe);
+  }
+
   // ---------- Import: Zutaten- und Textauswertung ----------
   const BRUECHE = { '½': .5, '¼': .25, '¾': .75, '⅓': 1 / 3, '⅔': 2 / 3, '⅛': .125 };
   const EINHEIT_ALIAS = [
@@ -701,7 +720,7 @@
       <div class="ing-row">
         <input type="text" inputmode="decimal" class="menge" placeholder="Menge" value="${z.menge != null ? esc(String(z.menge).replace('.', ',')) : ''}" aria-label="Menge">
         <input type="text" class="einheit" list="einheiten" placeholder="Einheit" value="${esc(z.einheit || '')}" aria-label="Einheit">
-        <input type="text" class="name" placeholder="Zutat" value="${esc(z.name || '')}" aria-label="Zutat">
+        <input type="text" class="name" list="zutatenVorschlaege" autocomplete="off" placeholder="Zutat" value="${esc(z.name || '')}" aria-label="Zutat">
         <select class="bereich" aria-label="Bereich im Supermarkt">${BEREICHE.map((b) => `<option ${b === (z.bereich || 'Sonstiges') ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>
         <button type="button" class="icon-btn del" aria-label="Zutat entfernen">${icon.x}</button>
       </div>`;
@@ -741,6 +760,7 @@
           <div class="ing-rows" id="zutaten">${(r.zutaten.length ? r.zutaten : [{}]).map(zeile).join('')}</div>
           <div class="btn-row"><button type="button" class="btn ghost small" id="zeileNeu">${icon.plus} Zutat hinzufügen</button></div>
           <datalist id="einheiten">${EINHEITEN.map((e) => `<option value="${e}">`).join('')}</datalist>
+          <datalist id="zutatenVorschlaege">${zutatenVorschlaege(state.data.rezepte).map((name) => `<option value="${esc(name)}"></option>`).join('')}</datalist>
           <datalist id="tagliste">${alleTags.map((t) => `<option value="${esc(t)}">`).join('')}</datalist>
         </section>
         <section class="panel form">
