@@ -2234,6 +2234,76 @@
       ],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "tortellini-mozzarella-auflauf",
+      "titel": "Tortellini-Mozzarella-Auflauf",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch",
+        "überbacken",
+        "haltbar"
+      ],
+      "portionen": 4,
+      "zeit": 40,
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Tortellini",
+          "bereich": "Drogerie"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Gehackte Tomaten",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Sahne",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Mozzarella",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Oregano",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "TK-Basilikum",
+          "bereich": "Tiefkühl"
+        }
+      ],
+      "zubereitung": [
+        "Tomaten und Sahne mit Gewürzen vermengen",
+        "Tortellnini mit Soße in eine Auflaufform geben",
+        "Mit Mozzarella (Scheiben) bedcken)",
+        "Bei 180°C im Ofen (Umluft) überbacken"
+      ],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
