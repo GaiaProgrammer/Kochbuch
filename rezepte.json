@@ -2528,6 +2528,87 @@
       ],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "tortellini-mit-sahnesosse",
+      "titel": "Tortellini mit Sahnesoße",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch",
+        "haltbar"
+      ],
+      "portionen": 4,
+      "zeit": null,
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Tortellini",
+          "bereich": "Drogerie"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Sahne",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "TK-Schnittlauch",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "TK-Erbsen",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": 250,
+          "einheit": "ml",
+          "name": "Gemüsebrühe",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Vegetarischer Speck",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Sonnenblumenöl",
+          "bereich": "Vorrat"
+        }
+      ],
+      "zubereitung": [
+        "Tortellini vorkochen",
+        "Zwiebel hacken und in Öl mit dem Speck in einem Topf glasig braten. Mit Gemüsebrühe ablöschen, Sahne hinzufügen und würzen.",
+        "Tortellini hinzufügen",
+        "2 Minuten vor Kochende Erbsen hinzufügen"
+      ],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
