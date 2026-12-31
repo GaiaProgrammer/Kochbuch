@@ -2729,6 +2729,44 @@
       ],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "nudeln-mit-pesto",
+      "titel": "Nudeln mit Pesto",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "schnell",
+        "vegetarisch",
+        "haltbar"
+      ],
+      "portionen": 4,
+      "zeit": 15,
+      "zutaten": [
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Nudeln",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 1,
+          "einheit": "Glas",
+          "name": "Pesto (grün)",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Sonstiges"
+        }
+      ],
+      "zubereitung": [
+        "Nudeln nach Packungsanweisung garen",
+        "Mit Pesto vermengen"
+      ],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
