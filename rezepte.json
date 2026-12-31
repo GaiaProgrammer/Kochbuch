@@ -2767,6 +2767,105 @@
       ],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "curry-mit-reis",
+      "titel": "Curry mit Reis",
+      "kategorie": "Reisgerichte",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 4,
+      "zeit": 30,
+      "zutaten": [
+        {
+          "menge": 175,
+          "einheit": "g",
+          "name": "Reis",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Sonnenblumenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Currypulver",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "getrocknete Chiliflocken",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 340,
+          "einheit": "g",
+          "name": "Ananas",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Banane",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Sahne",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "TK-Petersilie",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Vegetarisches Hühnchen",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 150,
+          "einheit": "ml",
+          "name": "Gemüsebrühe",
+          "bereich": "Vorrat"
+        }
+      ],
+      "zubereitung": [
+        "Reis garen.",
+        "Öl in einer Pfanne erhitzen, gehackte Zwiebel darin glasig anbraten. Hühnchen hinzugeben und anbraten. Currypulver hinzufügen.",
+        "Ananas hinzufügen, kurz mitbraten und mit Gemüsebrühe ablöschen.",
+        "Sahne und etwas Saft der Ananas hinzufügen, mit Gewürzen abschmecken. Petersilie hinzufügen.",
+        "Kurz vor Ende die Banane in Scheiben hinzugeben und mit Reis servieren."
+      ],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
