@@ -2671,6 +2671,64 @@
       ],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "nudeln-mit-ei",
+      "titel": "Nudeln mit Ei",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch",
+        "schnell",
+        "haltbar"
+      ],
+      "portionen": 4,
+      "zeit": 20,
+      "zutaten": [
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Nudeln",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 5,
+          "einheit": "Stk",
+          "name": "Eier",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Sonnenblumenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "TK-Schnittlauch",
+          "bereich": "Tiefkühl"
+        }
+      ],
+      "zubereitung": [
+        "Nudeln nach Packungsangabe garen",
+        "Öl in der Pfanne erhitzen",
+        "Eier mit Gewürzen und Schnittlauch verquirlen",
+        "Nudel und Eier in der Pfanne durchgaren"
+      ],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
