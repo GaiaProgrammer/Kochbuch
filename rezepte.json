@@ -2866,6 +2866,81 @@
       ],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "kaesespaetzle",
+      "titel": "Käsespätzle",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch",
+        "haltbar",
+        "überbacken"
+      ],
+      "portionen": 4,
+      "zeit": 25,
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Spätzle",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Raspelkäse",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Sahne",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Gemüsebrühe",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "TK-Petersilie",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Sonnenblumenöl",
+          "bereich": "Vorrat"
+        }
+      ],
+      "zubereitung": [
+        "Zwiebeln in Öl anbraten, Spätzle hinzugeben und braten, bis sie Farbe haben",
+        "Mit Brühe ablöschen, Sahne hinzufügen, salzen, pfeffern, die Hälfte der Petersilie hinzufügen und etwa 40% des Käse unterrühren. Hitze abstellen.",
+        "Mit Käse bedecken und im Ofen bei 200°C (Umluft) goldbraun backen. Abschließend mit Petersilie bestreuen."
+      ],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
