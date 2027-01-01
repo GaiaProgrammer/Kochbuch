@@ -3040,6 +3040,71 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "schinken-ei-nudelauflauf",
+      "titel": "Schinken-Ei-Nudelauflauf",
+      "kategorie": "Nudeln & Pasta",
+      "tags": [
+        "vegetarisch",
+        "überbacken",
+        "haltbar"
+      ],
+      "portionen": 4,
+      "zeit": 45,
+      "zutaten": [
+        {
+          "menge": 350,
+          "einheit": "g",
+          "name": "Nudeln",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Vegetarischer Speck",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 5,
+          "einheit": "Stk",
+          "name": "Eier",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "TK-Schnittlauch",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Raspelkäse",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Muskatnus",
+          "bereich": "Sonstiges"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
