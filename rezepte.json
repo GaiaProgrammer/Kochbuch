@@ -3105,6 +3105,105 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "kartoffelpueree-mit-cremiger-koettbular-pilzsosse-und-gemuese",
+      "titel": "Kartoffelpüree mit cremiger Köttbular-Pilzsoße und Gemüse",
+      "kategorie": "Karoffeln & Co.",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 4,
+      "zeit": 45,
+      "zutaten": [
+        {
+          "menge": 800,
+          "einheit": "g",
+          "name": "Kartoffeln (mehligkochend)",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Butter",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 200,
+          "einheit": "ml",
+          "name": "Milch",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Muskatnus",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Kötbullar",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Knoblauchzehe",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 350,
+          "einheit": "g",
+          "name": "Champignons",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Sahne",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "TK-Petersilie",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Möhre",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "TK-Erbsen",
+          "bereich": "Tiefkühl"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
