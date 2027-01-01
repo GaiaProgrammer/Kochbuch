@@ -3620,6 +3620,12 @@
           "einheit": "Stk",
           "name": "Eier",
           "bereich": "Kühlregal"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Chiabatta",
+          "bereich": "Brot & Backwaren"
         }
       ],
       "zubereitung": [],
