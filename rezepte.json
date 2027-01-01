@@ -3204,6 +3204,53 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "gnocci-spinat-auflauf",
+      "titel": "Gnocci-Spinat-Auflauf",
+      "kategorie": "Karoffeln & Co.",
+      "tags": [
+        "vegetarisch",
+        "schnell",
+        "überbacken"
+      ],
+      "portionen": 4,
+      "zeit": 45,
+      "zutaten": [
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Gnocchi",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 550,
+          "einheit": "g",
+          "name": "Rahmspinat",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Sahne",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Schmelzkäse",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 175,
+          "einheit": "g",
+          "name": "Feta",
+          "bereich": "Kühlregal"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
