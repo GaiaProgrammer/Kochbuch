@@ -1,7 +1,12 @@
 {
   "version": 1,
   "einkauf": {
-    "rezepte": [],
+    "rezepte": [
+      {
+        "id": "schinken-ei-nudelauflauf",
+        "portionen": 4
+      }
+    ],
     "extra": [],
     "erledigt": {
       "basilikum|g": true
