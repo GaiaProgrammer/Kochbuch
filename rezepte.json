@@ -3527,6 +3527,12 @@
           "einheit": "",
           "name": "Eier",
           "bereich": "Kühlregal"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Milch",
+          "bereich": "Kühlregal"
         }
       ],
       "zubereitung": [],
