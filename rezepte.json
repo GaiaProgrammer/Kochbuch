@@ -3471,7 +3471,7 @@
       "titel": "Standard für die Woche",
       "kategorie": "Grundbedarf",
       "tags": [],
-      "portionen": 4,
+      "portionen": 1,
       "zeit": null,
       "zutaten": [
         {
@@ -3514,6 +3514,12 @@
           "menge": 3,
           "einheit": "Stk",
           "name": "Sojajoghurt für Maddes",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Butter (Aufstrich)",
           "bereich": "Kühlregal"
         }
       ],
