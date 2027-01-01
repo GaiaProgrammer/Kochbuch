@@ -39,7 +39,36 @@
     "aktiviert": {}
   },
   "woche": {
-    "rezepte": [],
-    "seit": null
+    "rezepte": [
+      {
+        "id": "schinken-ei-nudelauflauf",
+        "portionen": 4
+      },
+      {
+        "id": "gemuesecurry-mit-reis",
+        "portionen": 4
+      },
+      {
+        "id": "gnocci-spinat-auflauf",
+        "portionen": 4
+      },
+      {
+        "id": "flammkuchen-mit-ziegenkaese-und-walnuessen",
+        "portionen": 4
+      },
+      {
+        "id": "shashuka",
+        "portionen": 4
+      },
+      {
+        "id": "kartoffelpueree-mit-cremiger-koettbular-pilzsosse-und-gemuese",
+        "portionen": 4
+      },
+      {
+        "id": "abendbrot",
+        "portionen": 4
+      }
+    ],
+    "seit": "2027-01-01T15:54:58.106Z"
   }
 }
