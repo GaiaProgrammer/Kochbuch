@@ -3269,6 +3269,100 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "wraps",
+      "titel": "Wraps",
+      "kategorie": "Teigwaren",
+      "tags": [
+        "vegetarisch",
+        "schnell"
+      ],
+      "portionen": 6,
+      "zeit": 15,
+      "zutaten": [
+        {
+          "menge": 6,
+          "einheit": "Stk",
+          "name": "Wraps",
+          "bereich": "Brot & Backwaren"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Joghurt",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Paprikapulver Edelsüß",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Knoblauchzehe",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Stk",
+          "name": "Gurke",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Kirschtomaten",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Paprika (rot)",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 80,
+          "einheit": "g",
+          "name": "Feta",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Mais",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Kidneybohnen",
+          "bereich": "Konserven"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
