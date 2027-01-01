@@ -39,7 +39,9 @@
     "erledigt": {
       "basilikum|g": true
     },
-    "bestand": {},
+    "bestand": {
+      "aufschnitt|stk": 8
+    },
     "aktiviert": {}
   },
   "woche": {
