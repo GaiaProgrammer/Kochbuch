@@ -3524,7 +3524,7 @@
         },
         {
           "menge": 4,
-          "einheit": "",
+          "einheit": "Stk",
           "name": "Eier",
           "bereich": "Kühlregal"
         },
