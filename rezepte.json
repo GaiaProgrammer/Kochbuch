@@ -3521,6 +3521,12 @@
           "einheit": "Stk",
           "name": "Butter (Aufstrich)",
           "bereich": "Kühlregal"
+        },
+        {
+          "menge": 4,
+          "einheit": "",
+          "name": "Eier",
+          "bereich": "Sonstiges"
         }
       ],
       "zubereitung": [],
