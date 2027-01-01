@@ -3422,6 +3422,47 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "abendbrot",
+      "titel": "Abendbrot",
+      "kategorie": "Teigwaren",
+      "tags": [
+        "haltbar",
+        "vegetarisch",
+        "schnell"
+      ],
+      "portionen": 4,
+      "zeit": 10,
+      "zutaten": [
+        {
+          "menge": 4,
+          "einheit": "Stk",
+          "name": "Aufbackbrötchen",
+          "bereich": "Brot & Backwaren"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Laugenstangen",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Butter (Aufstrich)",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 8,
+          "einheit": "Stk",
+          "name": "Aufschnitt",
+          "bereich": "Kühlregal"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
