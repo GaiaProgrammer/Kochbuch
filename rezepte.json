@@ -3246,6 +3246,24 @@
           "einheit": "g",
           "name": "Feta",
           "bereich": "Kühlregal"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Muskatnus",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Sonstiges"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Sonstiges"
         }
       ],
       "zubereitung": [],
