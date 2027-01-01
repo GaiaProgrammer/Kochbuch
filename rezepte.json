@@ -2941,6 +2941,105 @@
       ],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "gemuesecurry-mit-reis",
+      "titel": "Gemüsecurry mit Reis",
+      "kategorie": "Reisgerichte",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 4,
+      "zeit": 25,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Paprika (rot)",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zucchini",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Möhre",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Knoblauchzehe",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "TK-Erbsen",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Blattspinat",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 175,
+          "einheit": "g",
+          "name": "Reis",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Kokosmilch",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Currypaste (gelb)",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 175,
+          "einheit": "g",
+          "name": "Räuchertofu",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Sonnenblumenöl",
+          "bereich": "Vorrat"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
