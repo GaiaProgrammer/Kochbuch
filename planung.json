@@ -49,7 +49,8 @@
     "bestand": {
       "aufschnitt|stk": 8,
       "räuchertofu|g": 175,
-      "eier|stk": 9
+      "eier|stk": 9,
+      "chiabatta|stk": 1
     },
     "aktiviert": {
       "butter (aufstrich)|stk": true
