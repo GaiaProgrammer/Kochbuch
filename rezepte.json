@@ -3363,6 +3363,65 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "flammkuchen-mit-ziegenkaese-und-walnuessen",
+      "titel": "Flammkuchen mit Ziegenkäse und Walnüssen",
+      "kategorie": "Teigwaren",
+      "tags": [
+        "haltbar",
+        "vegetarisch",
+        "schnell"
+      ],
+      "portionen": 4,
+      "zeit": 20,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Flammkuchenteig",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Ziegenfrischkäse",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Walnusskerne",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Honig",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Rosmarin",
+          "bereich": "Gewürze"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": ""
     }
   ],
   "vorrat": [
