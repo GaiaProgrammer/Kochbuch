@@ -35,7 +35,14 @@
         "portionen": 4
       }
     ],
-    "extra": [],
+    "extra": [
+      {
+        "id": "myd6mj5fkuyj",
+        "text": "Biomüllbeutel",
+        "bereich": "Drogerie",
+        "erledigt": false
+      }
+    ],
     "erledigt": {
       "basilikum|g": true
     },
