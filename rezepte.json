@@ -6,7 +6,8 @@
     "Karoffeln & Co.",
     "Andere Getreide",
     "Teigwaren",
-    "Grundbedarf"
+    "Grundbedarf",
+    "Gemüse"
   ],
   "rezepte": [
     {
@@ -3519,6 +3520,93 @@
       "zubereitung": [],
       "notizen": "",
       "quelle": ""
+    },
+    {
+      "id": "shashuka",
+      "titel": "Shashuka",
+      "kategorie": "Gemüse",
+      "tags": [
+        "vegetarisch"
+      ],
+      "portionen": 4,
+      "zeit": 40,
+      "zutaten": [
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Kreuzkümmelsamen",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Sonnenblumenöl",
+          "bereich": "Vorrat"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Zwiebel",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Paprika (gelb)",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Paprika (rot)",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Lorbeerblätter",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Thymian",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "TK-Petersilie",
+          "bereich": "Tiefkühl"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Gehackte Tomaten",
+          "bereich": "Konserven"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeff",
+          "bereich": "Gewürze"
+        },
+        {
+          "menge": 4,
+          "einheit": "Stk",
+          "name": "Eier",
+          "bereich": "Kühlregal"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": "Yotam Ottolenghi Genussvoll vegetarisch, S. 87"
     }
   ],
   "vorrat": [
