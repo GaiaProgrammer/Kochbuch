@@ -41,6 +41,12 @@
         "text": "Biomüllbeutel",
         "bereich": "Drogerie",
         "erledigt": false
+      },
+      {
+        "id": "myd8bpwoxmz5",
+        "text": "Spüli",
+        "bereich": "Sonstiges",
+        "erledigt": false
       }
     ],
     "erledigt": {
