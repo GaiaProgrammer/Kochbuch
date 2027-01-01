@@ -42,7 +42,9 @@
     "bestand": {
       "aufschnitt|stk": 8
     },
-    "aktiviert": {}
+    "aktiviert": {
+      "butter (aufstrich)|stk": true
+    }
   },
   "woche": {
     "rezepte": [
