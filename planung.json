@@ -48,7 +48,8 @@
     },
     "bestand": {
       "aufschnitt|stk": 8,
-      "räuchertofu|g": 175
+      "räuchertofu|g": 175,
+      "eier|stk": 9
     },
     "aktiviert": {
       "butter (aufstrich)|stk": true
