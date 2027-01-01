@@ -5,7 +5,8 @@
     "Reisgerichte",
     "Karoffeln & Co.",
     "Andere Getreide",
-    "Teigwaren"
+    "Teigwaren",
+    "Grundbedarf"
   ],
   "rezepte": [
     {
@@ -3457,6 +3458,61 @@
           "menge": 8,
           "einheit": "Stk",
           "name": "Aufschnitt",
+          "bereich": "Kühlregal"
+        }
+      ],
+      "zubereitung": [],
+      "notizen": "",
+      "quelle": ""
+    },
+    {
+      "id": "standard-fuer-die-woche",
+      "titel": "Standard für die Woche",
+      "kategorie": "Grundbedarf",
+      "tags": [],
+      "portionen": 4,
+      "zeit": null,
+      "zutaten": [
+        {
+          "menge": 5,
+          "einheit": "Stk",
+          "name": "Obst für Klaas",
+          "bereich": "Obst & Gemüse"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Joghurt für Klaas",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stk",
+          "name": "Brot",
+          "bereich": "Brot & Backwaren"
+        },
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Haferflocken",
+          "bereich": "Trockenware"
+        },
+        {
+          "menge": 3,
+          "einheit": "Stk",
+          "name": "Aufschnittkäse",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stk",
+          "name": "Aufschnittwurst",
+          "bereich": "Kühlregal"
+        },
+        {
+          "menge": 3,
+          "einheit": "Stk",
+          "name": "Sojajoghurt für Maddes",
           "bereich": "Kühlregal"
         }
       ],
