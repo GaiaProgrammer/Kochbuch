@@ -75,7 +75,8 @@
       "eier|stk": true,
       "walnusskerne|g": true,
       "aufbackbrötchen|stk": true,
-      "brot|stk": true
+      "brot|stk": true,
+      "butter (aufstrich)|stk": true
     },
     "bestand": {
       "aufschnitt|stk": 8,
