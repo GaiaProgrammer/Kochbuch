@@ -53,6 +53,12 @@
         "text": "Müsliriegel",
         "bereich": "Trockenware",
         "erledigt": false
+      },
+      {
+        "id": "mye1ht6cz2v7",
+        "text": "Waschmittel",
+        "bereich": "Sonstiges",
+        "erledigt": false
       }
     ],
     "erledigt": {
