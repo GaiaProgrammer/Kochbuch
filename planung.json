@@ -84,7 +84,8 @@
       "milch|ml": true,
       "milch|stk": true,
       "raspelkäse|g": true,
-      "sojajoghurt für maddes|stk": true
+      "sojajoghurt für maddes|stk": true,
+      "haferflocken|g": true
     },
     "bestand": {
       "aufschnitt|stk": 8,
