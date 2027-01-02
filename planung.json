@@ -74,7 +74,8 @@
       "vegetarischer speck|g": true,
       "eier|stk": true,
       "walnusskerne|g": true,
-      "aufbackbrötchen|stk": true
+      "aufbackbrötchen|stk": true,
+      "brot|stk": true
     },
     "bestand": {
       "aufschnitt|stk": 8,
