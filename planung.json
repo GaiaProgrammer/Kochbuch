@@ -71,7 +71,8 @@
       "nudeln|g": true,
       "gnocchi|g": true,
       "flammkuchenteig|stk": true,
-      "vegetarischer speck|g": true
+      "vegetarischer speck|g": true,
+      "eier|stk": true
     },
     "bestand": {
       "aufschnitt|stk": 8,
