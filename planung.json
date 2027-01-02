@@ -83,7 +83,8 @@
       "joghurt für klaas|stk": true,
       "milch|ml": true,
       "milch|stk": true,
-      "raspelkäse|g": true
+      "raspelkäse|g": true,
+      "sojajoghurt für maddes|stk": true
     },
     "bestand": {
       "aufschnitt|stk": 8,
