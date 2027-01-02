@@ -68,7 +68,8 @@
       "zwiebel|stk": true,
       "möhre|stk": true,
       "champignons|g": true,
-      "nudeln|g": true
+      "nudeln|g": true,
+      "gnocchi|g": true
     },
     "bestand": {
       "aufschnitt|stk": 8,
