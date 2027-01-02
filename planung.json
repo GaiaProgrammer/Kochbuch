@@ -46,7 +46,7 @@
         "id": "myd8bpwoxmz5",
         "text": "Spüli",
         "bereich": "Sonstiges",
-        "erledigt": false
+        "erledigt": true
       },
       {
         "id": "myd8qck7a1ll",
@@ -58,7 +58,7 @@
         "id": "mye1ht6cz2v7",
         "text": "Waschmittel",
         "bereich": "Sonstiges",
-        "erledigt": false
+        "erledigt": true
       }
     ],
     "erledigt": {
