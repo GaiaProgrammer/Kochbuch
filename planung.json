@@ -82,7 +82,8 @@
       "aufschnittwurst|stk": true,
       "joghurt für klaas|stk": true,
       "milch|ml": true,
-      "milch|stk": true
+      "milch|stk": true,
+      "raspelkäse|g": true
     },
     "bestand": {
       "aufschnitt|stk": 8,
