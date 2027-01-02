@@ -80,7 +80,9 @@
       "butter|g": true,
       "aufschnittkäse|stk": true,
       "aufschnittwurst|stk": true,
-      "joghurt für klaas|stk": true
+      "joghurt für klaas|stk": true,
+      "milch|ml": true,
+      "milch|stk": true
     },
     "bestand": {
       "aufschnitt|stk": 8,
