@@ -76,7 +76,10 @@
       "walnusskerne|g": true,
       "aufbackbrötchen|stk": true,
       "brot|stk": true,
-      "butter (aufstrich)|stk": true
+      "butter (aufstrich)|stk": true,
+      "butter|g": true,
+      "aufschnittkäse|stk": true,
+      "aufschnittwurst|stk": true
     },
     "bestand": {
       "aufschnitt|stk": 8,
