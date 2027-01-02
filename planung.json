@@ -70,7 +70,8 @@
       "champignons|g": true,
       "nudeln|g": true,
       "gnocchi|g": true,
-      "flammkuchenteig|stk": true
+      "flammkuchenteig|stk": true,
+      "vegetarischer speck|g": true
     },
     "bestand": {
       "aufschnitt|stk": 8,
